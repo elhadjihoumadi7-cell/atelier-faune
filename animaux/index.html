@@ -5,30 +5,22 @@
 body{margin:0;font:800 16px F,system-ui;color:#151419;overflow:hidden;height:100dvh;background:#ffedc8}
 canvas{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-header,footer,.ligne{display:flex;align-items:center;justify-content:center;gap:8px}
-header,footer{position:fixed;left:0;right:0;padding:14px}
+header{display:flex;align-items:center;justify-content:center;gap:8px}
+header{position:fixed;left:0;right:0;padding:14px}
 header{top:0;background:#ffda35;border-bottom:2px solid}
-button,select{cursor:pointer;min-height:42px;border:2px solid #151419;background:#fffdf5;border-radius:12px;padding:0 15px;color:inherit;font:inherit}
-header select{width:min(310px,64vw);text-align:center;font-size:19px}
+button{cursor:pointer;min-height:42px;border:2px solid #151419;background:#fffdf5;border-radius:12px;padding:0 15px;color:inherit;font:inherit}
+header strong{width:min(310px,64vw);text-align:center;font-size:19px}
 header button{font-size:23px;width:46px;padding:0}
-button:hover,select:hover{background:#ffefb0}
+button:hover{background:#ffefb0}
 :focus-visible{outline:3px solid #4076ff;outline-offset:2px}
-footer{bottom:0;background:#151419;flex-direction:column;gap:10px}
-.ligne{flex-wrap:wrap}
-#gestes button{border:0}
-button[aria-pressed=true],#gestes button[aria-pressed=true]{background:#ffda35;color:#151419}
-.outils button,.outils select{font-size:14px;min-height:36px;border:1px solid #ffffff50;background:#ffffff14;color:white}
-.outils button[aria-pressed=true]{background:#ffda35;color:black}
-.outils option{color:#151419;background:white}
 #etat{position:fixed;top:43%;width:100%;text-align:center;pointer-events:none}
 #etat:not(:empty){background:#fffdf5;padding:12px}
-#zoomIn,#zoomOut{width:38px;padding:0;font-size:19px}
-@media(max-width:700px){header,footer{padding:10px 6px}.ligne,header{gap:6px}header select{font-size:16px;padding:0 4px}header button{width:38px}footer button,footer select{font-size:14px;min-height:36px;padding:0 10px}.outils button,.outils select{font-size:13px;padding:0 7px}.outils select{max-width:90px}#zoomIn,#zoomOut{width:30px}}
+@media(max-width:700px){header{padding:10px 6px;gap:6px}header strong{font-size:16px}header button{width:38px}}
 </style><body>
 <canvas id="scene" tabindex="0" aria-label="Fais glisser pour tourner ou utilise les flèches. Pince pour zoomer."></canvas>
-<header><button id="prev" aria-label="Animal précédent">←</button><select id="animaux" aria-label="Choisir un animal"></select><button id="next" aria-label="Animal suivant">→</button></header>
+<header><button id="prev" aria-label="Animal précédent">←</button><strong id="animaux" aria-live="polite"></strong><button id="next" aria-label="Animal suivant">→</button></header>
 <p id="etat" role="status">Chargement…</p>
-<footer><div class="ligne" id="gestes" aria-label="Mouvements"></div><div class="ligne outils"><select id="vues" aria-label="Angle de vue"></select><button id="zoomOut" aria-label="Éloigner">−</button><button id="zoomIn" aria-label="Rapprocher">+</button><button id="ralenti">Ralenti</button><button id="pause">Pause</button></div></footer>
+
 <script src="three.min.js"></script><script src="moteur.js"></script>
 <script>
 window.addEventListener('error',()=>{document.getElementById('etat').textContent='La 3D est indisponible. Essaie avec un autre navigateur.'})
@@ -49,13 +41,13 @@ const ANIMAUX={
  girafe:{nom:'Girafe',e:5,h:.90,v:2.4,seul:1,m:'GIR',g:['debout','marche','course','boire','brouter','combat']},
  hippopotame:{nom:'Hippopotame',e:2.5,v:2.0,h:.55,cx:.10,seul:1,m:'HIP',g:['debout','marche','course','broute','baille']},
  ours:{nom:'Ours brun',e:2.0,v:2.0,h:.55,cx:0,seul:1,m:'OURS',g:['debout','marche','course','flaire','creuse','dort','peche']}};
-const tous='Les trois ensemble',TROIS=['debout','marche','course','saut','couche'];
-const GESTES={debout:'Debout',peche:'Attrape un saumon',marche:'Marche',course:'Court',saut:'Saute',assis:'Assis',couche:'Couché',affut:'À l’affût',brouter:'Broute',corne:'Coup de cornes',pas:'Marche',trompe:'Trompe levée',manger:'Mange',evente:'S’évente',menace:'Menace',tombe:'Sur du plat',bond:'Bondit',fuite:'S’enfuit',dresse:'Se dresse',creuse:'Creuse',arrache:'Arrache ses poils',allaite:'Allaite',tasse:'Rebouche l’entrée',dort:'Dort',rampe:'Rampe',tete:'Tète',boire:'Boit',combat:'Combat de cou',broute:'Broute',baille:'Bâille',trot:'Trot',flaire:'Flaire',ecoute:'Écoute',gueule:'Ouvre la gueule',mulote:'Saut de chasse'};
+
+
 // mouvements communs au film : moteur/mammifere.js ; [vitesse en cycles par seconde, avance par cycle]
 let M=null;const ALLURES={LAP:{bond:[2.1,1.30],fuite:[2.9,2.5]},REN:{marche:[.95,.78],trot:[1.9,1.217],course:[2.1,2.6],flaire:[.75,.486]},NU:{},GIR:{marche:[.55,.97],course:[1.5,2.2]},HIP:{marche:[.75,.636],course:[1.9,1.94]},OURS:{marche:[.8,.75],course:[1.8,2.12]}};
 const moteur=async()=>M=M||moteurAnimal({THREE,V:(...a)=>new THREE.Vector3(...a),clamp:(v,a,b)=>Math.min(b,Math.max(a,v)),ss:(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t);},lerp:(a,b,k)=>a+(b-a)*k});
 const poseDe=(A,t)=>{const m=ANIMAUX[A.nom].m;if(!m)return FAIRE[geste](t);const a=ALLURES[m][geste],P=a?(m==='REN'?M.REN[geste](t*a[0],t):M[m][geste](t*a[0])):M[m][geste](t);P.v=a?a[0]*a[1]:0;return P;};
-const VUES={troisquarts:['3/4',42,12],profil:['Profil',0,4],face:['Face',90,4],dos:['Dos',-90,6],autre:['Autre côté',180,4],dessus:['Dessus',0,86],dessous:['Dessous',0,-60]};
+
 
 // ---------- scène ----------
 const rendu=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true});rendu.setPixelRatio(Math.min(devicePixelRatio,1.5));
@@ -201,13 +193,13 @@ const FAIRE={
 
 // ---------- caméra ----------
 const vue={a:42*rad,h:12*rad,d:1,va:42*rad,vh:12*rad,vd:1,base:6};let choixV='troisquarts';
-function cadrer(){const w=innerWidth,h=innerHeight,bas=document.querySelector('footer').offsetHeight,haut=document.querySelector('header').offsetHeight;
+function cadrer(){const w=innerWidth,h=innerHeight,bas=0,haut=document.querySelector('header').offsetHeight;
  rendu.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,(bas-haut)/2,w,h);cam.updateProjectionMatrix();vue.base=Math.max(1.5/(Math.tan(15*rad)*w/h),1/Math.tan(15*rad)*h/(h-bas-haut));}
 new ResizeObserver(cadrer).observe(document.body);
 const doigts=new Map(),toile=$('scene');let ecart=0;
 toile.addEventListener('pointerdown',e=>{toile.setPointerCapture(e.pointerId);doigts.set(e.pointerId,[e.clientX,e.clientY]);ecart=0;});
 toile.addEventListener('pointermove',e=>{const p=doigts.get(e.pointerId);if(!p)return;
- if(doigts.size===1){vue.va-=(e.clientX-p[0])*.0085;vue.vh=clamp(vue.vh+(e.clientY-p[1])*.0075,-1.5,1.5);$('vues').value='libre';}
+ if(doigts.size===1){vue.va-=(e.clientX-p[0])*.0085;vue.vh=clamp(vue.vh+(e.clientY-p[1])*.0075,-1.5,1.5);}
  doigts.set(e.pointerId,[e.clientX,e.clientY]);
  if(doigts.size===2){const[a,b]=[...doigts.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(ecart)vue.vd=clamp(vue.vd*ecart/l,.28,1.8);ecart=l;}});
 for(const n of['pointerup','pointercancel'])toile.addEventListener(n,e=>{doigts.delete(e.pointerId);ecart=0;});
@@ -216,33 +208,27 @@ addEventListener('keydown',e=>{const k={ArrowLeft:[-.2,0],ArrowRight:[.2,0],Arro
 
 // ---------- boutons ----------
 let geste='marche',fondu=1,vitesse=1,temps=0,fil=0,dernier=0;
-function marquer(id,v){for(const b of $(id).children)if(b.dataset.v)b.setAttribute('aria-pressed',b.dataset.v===v);}
-function boutons(id,L,f){$(id).innerHTML=Object.entries(L).map(([k,v])=>`<button data-v="${k}" aria-pressed="false">${Array.isArray(v)?v[0]:v}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v)f(b.dataset.v);});}
-function choisirGeste(g){for(const x of troupe)x.avant=x.derniere;fondu=0;geste=g;temps=0;marquer('gestes',g);}
-function choisirVue(v){const[,a,h]=VUES[v];let x=a*rad;x+=Math.round((vue.va-x)/(2*Math.PI))*2*Math.PI;vue.va=x;vue.vh=h*rad;vue.vd=1;choixV=v;$('vues').value=v;}
-let demande=0;
-async function choisirAnimal(n){const d=++demande;const L=n==='tous'?Object.keys(ANIMAUX).filter(k=>!ANIMAUX[k].seul):[n],G=n==='tous'?TROIS:ANIMAUX[n].g;$('animaux').value=n;$('etat').textContent=L.every(k=>cache[k])?'':'Chargement…';
- try{const T=[];for(const k of L)T.push(await charger(k));if(d!==demande)return;for(const x of troupe)scene.remove(x.G);troupe=T;
-  T.forEach((x,i)=>{const l=T.length>1?ANIMAUX[L[i]].lieu:[0,0];x.lieu.set(l[0],l[1],x.e);scene.add(x.G);});
-  for(const b of $('gestes').children)b.hidden=!G.includes(b.dataset.v);choisirGeste(G.includes(geste)?geste:G[1]||G[0]);fondu=1;cadrer();vue.d=vue.vd*recul();$('etat').textContent='';
-  for(const [key,item] of Object.entries(cache))if(!L.includes(key)){
+const animaux=[['leopard','marche'],['renard','course'],['elephant','pas'],['lapine','bond'],['ours','marche'],['chat','saut'],['girafe','marche']]
+let position=0,demande=0
+async function choisirAnimal(){
+ const [n,action]=animaux[position],d=++demande
+ $('animaux').textContent=ANIMAUX[n].nom
+ $('etat').textContent=cache[n]?'':'Chargement…'
+ try{
+  const x=await charger(n)
+  if(d!==demande)return
+  for(const old of troupe)scene.remove(old.G)
+  troupe=[x];x.lieu.set(0,0,x.e);scene.add(x.G)
+  geste=action;temps=0;fil=0;vue.vd=1;cadrer();vue.d=recul();$('etat').textContent=''
+  for(const [key,item] of Object.entries(cache))if(key!==n){
    item.G.children.forEach(m=>{m.geometry.dispose();m.material.dispose()});delete cache[key]
-  }}
- catch(e){if(d===demande)$('etat').textContent='L’animal n’a pas pu se charger. Recharge la page.';console.error(e);}}
-const select=$('animaux')
-for(const k of ['leopard','renard','elephant','lapine','ours','chat','girafe','mouflon','hippopotame','dahu','lapereau','lapereau-nu','tous'])select.add(new Option(k==='tous'?tous:ANIMAUX[k].nom,k))
-select.onchange=()=>{vue.vd=1;choisirAnimal(select.value)}
-for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{select.selectedIndex=(select.selectedIndex+delta+select.length)%select.length;select.onchange()}
-boutons('gestes',GESTES,choisirGeste)
-for(const [k,[label]] of Object.entries(VUES))$('vues').add(new Option(label,k))
-$('vues').add(new Option('Libre','libre'));$('vues').lastChild.disabled=true
-$('vues').onchange=()=>choisirVue($('vues').value)
-$('zoomIn').onclick=()=>vue.vd=Math.max(.28,vue.vd/1.2)
-$('zoomOut').onclick=()=>vue.vd=Math.min(1.8,vue.vd*1.2)
-new ResizeObserver(cadrer).observe(document.querySelector('footer'))
-let lent=false,arret=matchMedia('(prefers-reduced-motion: reduce)').matches;const regler=()=>{vitesse=arret?0:lent?.25:1;$('ralenti').setAttribute('aria-pressed',lent);$('pause').setAttribute('aria-pressed',arret);$('pause').textContent=arret?'Lecture':'Pause';};
-$('ralenti').onclick=()=>{lent=!lent;regler();};$('pause').onclick=()=>{arret=!arret;regler();};regler();
-
+  }
+ }catch(e){if(d===demande)$('etat').textContent='Chargement impossible. Essaie un autre animal.';console.error(e)}
+}
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{position=(position+delta+animaux.length)%animaux.length;choisirAnimal()}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const motion=()=>vitesse=reduce.matches?0:1
+reduce.addEventListener('change',motion);motion()
 // ---------- boucle ----------
 const reste=(x,n)=>((x%n)+n)%n;
 // seul : un petit animal paraît plus petit, mais reste lisible ; ensemble : tailles exactes
@@ -262,6 +248,6 @@ function image(dt){
 let visible=true
 new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(toile)
 function boucle(m){const dt=Math.min(.05,(m-dernier)/1000);dernier=m;if(visible&&!document.hidden)image(dt);requestAnimationFrame(boucle)}
-cadrer();choisirVue('troisquarts');choisirAnimal('leopard');requestAnimationFrame(boucle)
+cadrer();choisirAnimal();requestAnimationFrame(boucle)
 }
 </script></body></html>
