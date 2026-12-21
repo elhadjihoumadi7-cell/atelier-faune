@@ -182,13 +182,13 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <div class="compat tel">Sur Mac et PC · Formation en anglais</div><div class="compat">Claude Pro ou Max requis, vendu séparément</div><div class="row actions"><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><button class="watch" data-film><i><i class="tri"></i></i>Voir un exemple</button></div><small>Paiement unique</small></div><div class="stage">
 <div class="sun"></div><svg class="orbit" viewBox="0 0 510 500" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M54 88q29 1 36-42 2 39 34 40-30 6-34 40-6-34-36-38Z" fill="#ffda32"/><path d="M408 395q26 0 33-36 3 33 33 36-29 5-33 38-5-32-33-38Z" fill="#ffda32"/><path d="M453 340l7 10 14 2-12 8-2 12-6-12-13-3 11-5Z" fill="black"/><path d="M41 280q-38-38-11-50t-2 24q-15 17 10 36m448-94 18-11m-21-5 12-17" stroke-linecap="round"/></svg>
 <div class="phone"><video muted playsinline preload="auto" id="reel"></video><div class="bar"><span id="format"></span><button aria-label="Agrandir la vidéo" id="expand"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button></div><button id="pause" aria-label="Pause">Ⅱ</button><div class="track"><div></div></div></div>
-<a class="badge followers" href="#resultats"><span class="icon">♥</span><div><b>3,5 M de vues</b>en 60 jours</div></a>
+<a class="badge followers" href="#resultats"><span class="icon">♥</span><div><b>3,5 M de vues</b>en 30 jours</div></a>
 <a class="badge money" href="#resultats"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m4 12 5 5L20 6"/></svg></span><div><b>1 015,89 €</b>du 1ᵉʳ au 20 déc. 2026</div></a>
 <div id="playlist"></div></div></main></div>
 <div class="wrap"><div class="stats">
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg><div><b>3,5 M</b><span>de vues en 60 jours</span></div></div>
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 7 0 0 1 16 0M16 4q8 4 0 8m2 3q5 1 5 6"/></svg><div><b>152,3 K</b><span>mentions J’aime en 60 jours</span></div></div>
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg><div><b>2 600</b><span>partages en 60 jours</span></div></div></div><section class="block split" id="resultats">
+<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg><div><b>3,5 M</b><span>de vues en 30 jours</span></div></div>
+<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 7 0 0 1 16 0M16 4q8 4 0 8m2 3q5 1 5 6"/></svg><div><b>152,3 K</b><span>J’aime · 22 oct. – 20 déc.</span></div></div>
+<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg><div><b>2 600</b><span>partages · 22 oct. – 20 déc.</span></div></div></div><section class="block split" id="resultats">
 <button class="proof" id="agrandir" aria-label="Agrandir la capture"><img src="resultats/vues.png" alt="Statistiques TikTok sur 60 jours"><small>＋ Agrandir la capture</small></button>
 <div><div class="over">Mes résultats sur TikTok</div>
 <div aria-live="polite"><h2 id="stat"></h2><p id="periode"></p></div>
@@ -226,7 +226,7 @@ function modal(html){resume=!reel.paused;reel.pause();sample.pause();content.inn
 $('.close').onclick=()=>dialog.close();dialog.onclose=()=>{content.replaceChildren();if(resume)playReel()};dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().left>e.clientX)dialog.close()}
 const reel=$('#reel')
 const stats=[
- ['Vue d’ensemble','vues.png','3,5 M de vues','en 60 jours','Du 22 octobre au 20 décembre 2026, mes publications ont enregistré 3,5 millions de vues, 152 300 mentions « J’aime » et 2 600 partages.'],
+ ['Vue d’ensemble','vues.png','3,5 M de vues','en 30 jours','La capture TikTok couvre une période plus longue, du 22 octobre au 20 décembre 2026. Sur cette période, mes publications ont reçu 152 300 mentions « J’aime » et 2 600 partages.'],
  ['Octobre','octobre.jpg','1 283,77 $','estimés','Récompenses estimées du 1ᵉʳ au 20 octobre 2026.'],
  ['Novembre','novembre.png','353,82 €','en 30 jours','Du 1ᵉʳ au 30 novembre 2026, TikTok a compté 2,2 millions de vues admissibles.'],
  ['Décembre','decembre.png','1 015,89 €','en 20 jours','Récompenses de créateur du 1ᵉʳ au 20 décembre 2026 pour 969 600 vues admissibles.'],
@@ -241,7 +241,7 @@ stats.forEach(([label,file,value,unit,detail])=>{
  b.onclick=()=>{
   $('#captures').querySelectorAll('button').forEach(el=>{el.classList.toggle('on',el===b);el.setAttribute('aria-pressed',el===b)})
   capture.src='resultats/'+file
-  capture.alt='TikTok · '+value+' '+unit
+  capture.alt=file==='vues.png'?'Bilan TikTok du 22 octobre au 20 décembre 2026':'TikTok · '+value+' '+unit
   $('#stat').innerHTML=value+'<br><em>'+unit+'</em>'
   $('#periode').textContent=detail
  }
