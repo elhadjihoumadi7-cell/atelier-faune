@@ -178,6 +178,13 @@ html.lock{overflow:hidden}
 .animal-motion.playing i:before{border:0;border-inline:4px solid;width:12px;height:14px;margin:0}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.animal-motion:hover{transform:translateY(-4px)}}
 @media(max-width:820px){.anim-row{grid-template-columns:1fr;max-width:460px;margin:auto}.anim-head{margin-bottom:24px}.animal-motion .legend{font-size:21px}}
+</style><style>
+.notice{display:flex;justify-content:center;align-items:center;gap:16px;padding:7px 8px;position:sticky;top:0}
+.fixed-offer{background:var(--y);color:var(--ink);font:inherit;font-weight:850;font-size:15px;line-height:1.2;padding:11px 20px;border-radius:12px;cursor:pointer}
+.fixed-offer:hover{background:#ffe97a}
+html{scroll-padding-top:56px}
+@media(max-width:400px){.notice{gap:9px;font-size:11px}.fixed-offer{font-size:14px;padding:11px 10px}}
+@media(max-width:310px){.notice span{display:none}}
 </style></head>
 <style>
 .blank,video:not([src]),img[data-slot],.tile{background:#e5e3dd}
@@ -190,8 +197,8 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 
 @media(max-width:700px){header .buy{white-space:nowrap}header .logo{line-height:1.04}}
 </style>
-<body><div class="notice">Méthode Animation · <b>19,99 €</b> <span class="cd">Paiement unique</span></div>
-<div class="top" id="haut"><header class="wrap top"><a class="logo" href="#haut"><i class="mark"></i>Méthode Animation</a><nav><a href="#resultats">Résultats</a><a href="#methode">La méthode</a><a href="#plus" class="fr-only">Ressources</a><a href="#faq">FAQ</a></nav><span class="until"></span><button id="menu" aria-label="Menu" aria-expanded="false">☰</button><button class="buy" data-pay>Accéder au kit</button></header>
+<body><div class="notice"><span>Paiement unique</span><button data-pay class="fixed-offer">Obtenir le kit · 19,99 €</button></div>
+<div class="top" id="haut"><header class="wrap top"><a class="logo" href="#haut"><i class="mark"></i>Méthode Animation</a><nav><a href="#resultats">Résultats</a><a href="#methode">La méthode</a><a href="#faq">FAQ</a></nav><span class="until"></span><button id="menu" aria-label="Menu" aria-expanded="false">☰</button><button class="buy" data-pay>Accéder au kit</button></header>
 <main class="wrap hero"><div class="intro"><div class="tag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 18l7-7 4 4 9-10m-8 0h8v8"/></svg> Tout est inclus · 19,99 €</div>
 <h1>Anime. <br>Deviens viral. <br><em>Vends.</em><svg viewBox="0 0 65 65" width="56" fill="none" stroke="#151419" stroke-width="6" stroke-linecap="round"><path d="M8 32L18 6M22 40L49 17M28 52L57 47"/></svg></h1><p><strong>Tous mes outils pour créer tes vidéos 3D avec Claude.</strong> Choisis tes personnages, écris ton histoire et donne-leur vie, de la première scène au montage vertical.</p>
 <div class="included"><a href="#mouvements"><b>3D</b> · <b>Animation</b> · <b>Format vertical</b></a><button data-learn>Le kit de création + la formation <span>+</span></button></div>
@@ -228,7 +235,7 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <div class="team"><div><b>1</b><span>kit de création 3D</span></div><div><b>1</b><span>formation pas à pas</span></div><div><b>19,99 €</b><span>en une seule fois</span></div></div>
 <input type="range" min="1" max="100" value="10" id="quantite" aria-label="Nombre de vidéos">
 <div class="teamtot" aria-live="polite"><div><b id="nombre">10 vidéos</b><span>avec le même kit</span></div><div class="me"><b id="cout">2,00 €</b><span>de kit par vidéo, en moyenne</span></div></div><small>Hors abonnement Claude Pro ou Max et éventuel service de voix.</small></section><section class="offer split" id="offre"><div><div class="duo books"><button class="book" data-book="0"><span>MÉTHODE ANIMATION</span>Le guide<img src="images/autruche.jpg" alt=""><span>FORMATION</span></button><button class="book" data-book="1"><span>MÉTHODE ANIMATION</span>Le kit<img src="images/narval.jpg" alt=""><span>CRÉATION</span></button></div><div class="center"><button class="link" data-learn>Explorer le contenu</button></div></div><div><div class="over">La méthode complète</div><h2>Tout ce que <em>tu reçois.</em></h2><div class="step"><b>Le kit</b> Les fichiers de création 3D et les instructions à ouvrir dans Claude.</div><div class="step"><b>La formation</b> Un cours en anglais sur le scénario, la voix, les personnages et la publication.</div><div class="step"><b>Le guide de démarrage</b> Les étapes pour configurer ton ordinateur et lancer ta première vidéo.</div><div class="step"><b>Les exemples de demandes</b> Des phrases à adapter pour diriger Claude et corriger tes scènes.</div><div class="price">19,99 €</div><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><small>Paiement unique · Téléchargement après paiement</small></div></section>
-<section id="plus" class="fr-only"><div class="over">Ressources</div><h2>Et après ta première vidéo ?</h2><div class="duo secondary" style="margin-top:32px"><div class="box"><h3>Ta prochaine idée</h3><p>Choisis un autre univers pour ton prochain épisode.</p><a class="link" href="#methode">Voir les exemples</a></div><div class="box"><h3>Le suivi des résultats</h3><p>Compare les vues admissibles et les récompenses de trois publications.</p><a class="link" href="#prix">Comparer les résultats</a></div></div></section></div><section class="block faq wrap" id="faq"><div class="over">Questions fréquentes</div><h2>Avant de te lancer</h2><div id="questions"></div></section><section class="end center"><h2>Quelle sera <em>ta première vidéo ?</em></h2><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><small>Kit et formation · Paiement unique</small></section><footer><a href="#haut">Méthode Animation</a><a href="#offre">Contenu</a><a href="#faq">FAQ</a><a href="mailto:contact@lilianederochefort.com">Contact</a></footer><div class="dock"><button class="buy" data-pay>Je veux la méthode · 19,99 €</button></div><dialog><button class="close" aria-label="Fermer">×</button><div id="content"></div></dialog><div id="pay" aria-hidden="true">
+</div><section class="block faq wrap" id="faq"><div class="over">Questions fréquentes</div><h2>Avant de te lancer</h2><div id="questions"></div></section><section class="end center"><h2>Quelle sera <em>ta première vidéo ?</em></h2><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><small>Kit et formation · Paiement unique</small></section><footer><a href="#haut">Méthode Animation</a><a href="#offre">Contenu</a><a href="#faq">FAQ</a><a href="mailto:contact@lilianederochefort.com">Contact</a></footer><dialog><button class="close" aria-label="Fermer">×</button><div id="content"></div></dialog><div id="pay" aria-hidden="true">
  <div class="paysheet" role="dialog" aria-label="Paiement">
   <div class="ptop"><button type="button" id="payclose">← Retour</button><span class="lock"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M7 0a4 4 0 0 0-4 4v3H2a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1V4a4 4 0 0 0-4-4zm-2 7V4a2 2 0 1 1 4 0v3z"/></svg>Paiement sécurisé</span></div>
   <div class="pin">   <div class="precap">
@@ -315,7 +322,6 @@ $('#questions').innerHTML=[
 ['Est-ce un abonnement ?','Tu paies une fois 19,99 € pour le kit et la formation.']
 ].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
-function dock(){$('.dock').classList.toggle('show',$('.actions').getBoundingClientRect().bottom<0&&![...document.querySelectorAll('.offer .buy,.end .buy')].some(b=>{let r=b.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}))}addEventListener('scroll',dock);dock()
 const clips=list.slice(0,5)
 let current=0
 function playReel(){reel.play().catch(updatePause)}
