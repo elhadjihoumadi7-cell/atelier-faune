@@ -162,7 +162,23 @@ html.lock{overflow:hidden}
 #content .step{color:inherit}#pay .pfaq details{font-size:15px}#pay .pfaq summary{font-size:16px}
 #pay .pfaq p{font-size:15px}#pay .checkout-link{font-weight:850}#pay .pin{padding-bottom:60px}
 @media(max-width:820px){#ventes .proof{order:2}#ventes{gap:22px}}
-</style><style>#ventes>div,#resultats>div{container-type:inline-size;min-width:0}#ventes .gain-titre,#resultats .gain-titre{white-space:nowrap;font-size:min(48px,9cqi);letter-spacing:-.045em}</style></head>
+</style><style>#ventes>div,#resultats>div{container-type:inline-size;min-width:0}#ventes .gain-titre,#resultats .gain-titre{white-space:nowrap;font-size:min(48px,9cqi);letter-spacing:-.045em}</style><style>
+#mouvements{scroll-margin-top:36px}
+.anim-head{display:flex;align-items:end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:32px}
+.anim-head h2{margin:0}
+#slow-motion{display:flex;align-items:center;gap:9px;font-weight:800;border:2px solid;border-radius:12px;padding:10px 15px;box-shadow:3px 3px var(--ink);background:white;color:var(--ink)}
+#slow-motion[aria-pressed=true]{background:var(--y);box-shadow:none;translate:2px 2px}
+.anim-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.animal-motion{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px var(--ink);color:var(--ink);background:var(--tint);transition:transform .18s}
+.animal-motion video{width:100%;aspect-ratio:32/27;display:block;object-fit:cover}
+.animal-motion .legend{border-top:2px solid;display:flex;align-items:center;gap:10px;padding:15px 18px;font-weight:850;font-size:clamp(17px,1.65vw,23px);line-height:1.15;letter-spacing:-.04em}
+.animal-motion small{font-size:11px;display:block;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px}
+.animal-motion i{display:grid;place-items:center;flex:none;margin-left:auto;border-radius:50%;width:40px;height:40px;background:var(--ink);color:white}
+.animal-motion i:before{content:'';border-left:11px solid;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.animal-motion.playing i:before{border:0;border-inline:4px solid;width:12px;height:14px;margin:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.animal-motion:hover{transform:translateY(-4px)}}
+@media(max-width:820px){.anim-row{grid-template-columns:1fr;max-width:460px;margin:auto}.anim-head{margin-bottom:24px}.animal-motion .legend{font-size:21px}}
+</style></head>
 <style>
 .blank,video:not([src]),img[data-slot],.tile{background:#e5e3dd}
 img[data-slot]{display:block;border:none;aspect-ratio:4/5}
@@ -178,7 +194,7 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <div class="top" id="haut"><header class="wrap top"><a class="logo" href="#haut"><i class="mark"></i>Méthode Animation</a><nav><a href="#resultats">Résultats</a><a href="#methode">La méthode</a><a href="#plus" class="fr-only">Ressources</a><a href="#faq">FAQ</a></nav><span class="until"></span><button id="menu" aria-label="Menu" aria-expanded="false">☰</button><button class="buy" data-pay>Accéder au kit</button></header>
 <main class="wrap hero"><div class="intro"><div class="tag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 18l7-7 4 4 9-10m-8 0h8v8"/></svg> Tout est inclus · 19,99 €</div>
 <h1>Anime. <br>Deviens viral. <br><em>Vends.</em><svg viewBox="0 0 65 65" width="56" fill="none" stroke="#151419" stroke-width="6" stroke-linecap="round"><path d="M8 32L18 6M22 40L49 17M28 52L57 47"/></svg></h1><p><strong>Tous mes outils pour créer tes vidéos 3D avec Claude.</strong> Choisis tes personnages, écris ton histoire et donne-leur vie, de la première scène au montage vertical.</p>
-<div class="included"><a href="#methode"><b>3D</b> · <b>Animation</b> · <b>Format vertical</b></a><button data-learn>Le kit de création + la formation <span>+</span></button></div>
+<div class="included"><a href="#mouvements"><b>3D</b> · <b>Animation</b> · <b>Format vertical</b></a><button data-learn>Le kit de création + la formation <span>+</span></button></div>
 <div class="compat tel">Sur Mac et PC · Formation en anglais</div><div class="compat">Claude Pro ou Max requis, vendu séparément</div><div class="row actions"><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><button class="watch" data-film><i><i class="tri"></i></i>Voir un exemple</button></div><small>Paiement unique</small></div><div class="stage">
 <div class="sun"></div><svg class="orbit" viewBox="0 0 510 500" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M54 88q29 1 36-42 2 39 34 40-30 6-34 40-6-34-36-38Z" fill="#ffda32"/><path d="M408 395q26 0 33-36 3 33 33 36-29 5-33 38-5-32-33-38Z" fill="#ffda32"/><path d="M453 340l7 10 14 2-12 8-2 12-6-12-13-3 11-5Z" fill="black"/><path d="M41 280q-38-38-11-50t-2 24q-15 17 10 36m448-94 18-11m-21-5 12-17" stroke-linecap="round"/></svg>
 <div class="phone"><video muted playsinline preload="auto" id="reel"></video><div class="bar"><span id="format"></span><button aria-label="Agrandir la vidéo" id="expand"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button></div><button id="pause" aria-label="Pause">Ⅱ</button><div class="track"><div></div></div></div>
@@ -188,7 +204,9 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <div class="wrap"><div class="stats">
 <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg><div><b>3,5 M</b><span>de vues en 30 jours</span></div></div>
 <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 7 0 0 1 16 0M16 4q8 4 0 8m2 3q5 1 5 6"/></svg><div><b>152,3 K</b><span>J’aime · 22 oct. – 20 déc.</span></div></div>
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg><div><b>2 600</b><span>partages · 22 oct. – 20 déc.</span></div></div></div><section class="block split" id="resultats">
+<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg><div><b>2 600</b><span>partages · 22 oct. – 20 déc.</span></div></div></div><section class="block" id="mouvements" aria-labelledby="titre-animaux">
+<div class="anim-head"><div><div class="over">Animation 3D</div><h2 id="titre-animaux">Les animaux <em>en mouvement.</em></h2></div>
+<button id="slow-motion" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M3 19a10 10 0 1 1 18 0M12 14l-5-5"/><circle cx="12" cy="14" r="1"/></svg>Ralenti × 0,5</button></div><div class="anim-row"><button class="animal-motion" style="--tint:#ffcb41" aria-label="Lire · Éléphant · Marche"><video poster="mouvements/elephant.jpg" src="mouvements/elephant.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="legend"><span><small>Marche</small>Éléphant</span><i aria-hidden="true"></i></span></button><button class="animal-motion" style="--tint:#c7afff" aria-label="Lire · Renard roux · Course"><video poster="mouvements/renard.jpg" src="mouvements/renard.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="legend"><span><small>Course</small>Renard roux</span><i aria-hidden="true"></i></span></button><button class="animal-motion" style="--tint:#92e2cd" aria-label="Lire · Léopard des neiges · Saut"><video poster="mouvements/leopard.jpg" src="mouvements/leopard.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="legend"><span><small>Saut</small>Léopard des neiges</span><i aria-hidden="true"></i></span></button></div></section><section class="block split" id="resultats">
 <button class="proof" id="agrandir" aria-label="Agrandir la capture"><img src="resultats/vues.png" alt="Statistiques TikTok sur 60 jours"><small>＋ Agrandir la capture</small></button>
 <div><div class="over">Mes résultats sur TikTok</div>
 <div aria-live="polite"><h2 id="stat"></h2><p id="periode"></p></div>
@@ -329,4 +347,31 @@ $('#expand').onclick=()=>movie(clips[current][0])
 selectClip(0,!matchMedia('(prefers-reduced-motion: reduce)').matches)
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.3}).observe($('.cmp'))
 </script>
-</body></html>
+<script>
+(()=>{
+ const speed=document.querySelector('#slow-motion')
+ const cards=document.querySelectorAll('.animal-motion')
+ speed.onclick=()=>{
+  const slow=speed.getAttribute('aria-pressed')!=='true'
+  speed.setAttribute('aria-pressed',slow)
+  cards.forEach(card=>card.querySelector('video').playbackRate=slow?.5:1)
+ }
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ cards.forEach(card=>{
+  const v=card.querySelector('video'), label=card.getAttribute('aria-label').slice(4)
+  let enabled=!reduce.matches, visible=false
+  const update=()=>{
+   if(enabled&&visible&&!document.hidden)v.play().catch(()=>{})
+   else v.pause()
+  }
+  v.onplay=v.onpause=()=>{
+   card.classList.toggle('playing',!v.paused)
+   card.setAttribute('aria-label',(v.paused?'Lire':'Mettre en pause')+label)
+  }
+  card.onclick=()=>{enabled=v.paused;visible=true;update()}
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(card)
+  document.addEventListener('visibilitychange',update)
+  reduce.addEventListener('change',()=>{enabled=!reduce.matches;update()})
+ })
+})()
+</script></body></html>
