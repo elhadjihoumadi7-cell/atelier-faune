@@ -177,38 +177,50 @@ html{scroll-padding-top:56px}
 @media(max-width:310px){.notice span{display:none}}
 </style><style id="vivant">
 html,body{overflow-x:clip}
-/* noir et blanc en alternance, reliés par un long fondu peint en haut de chaque section */
+/* noir et blanc en alternance, coupes nettes */
 #resultats,#ventes,#mouvements,#methode,#atelier,#prix,#equipe,#offre,#faq,.end,.stats{position:relative;isolation:isolate;background:none;box-shadow:none;clip-path:none;border:0;border-radius:0;margin-top:0;margin-bottom:0}
-#resultats,#ventes,#mouvements,#methode,#atelier,#prix,#equipe,#offre,#faq,.end{padding:270px 0 90px}
-#resultats,#mouvements,#atelier,#equipe,#faq{--bg:#fffdf5;--avant:#131316;--lueur:#ffda3500}
-#ventes,#methode,#prix,#offre,.end,.stats{--bg:#131316;--avant:#fffdf5;--lueur:#ffda351f;--mut:#c9c9cf;color:#fffdf5}
-#resultats:before,#ventes:before,#mouvements:before,#methode:before,#atelier:before,#prix:before,#equipe:before,#offre:before,#faq:before,.end:before,.stats:before{content:'';position:absolute;z-index:-1;top:-1px;bottom:-1px;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;
- background:linear-gradient(var(--avant),color-mix(in oklab,var(--avant) 88%,var(--bg)) 18%,color-mix(in oklab,var(--avant) 50%,var(--bg)) 50%,color-mix(in oklab,var(--avant) 12%,var(--bg)) 82%,var(--bg)) 0 0/100% 220px no-repeat,radial-gradient(48% 32% at 82% 62%,var(--lueur),transparent),var(--bg)}
-.stats{--lueur:#ffda3500;padding:170px 0 46px}.stats:before{background-size:100% 150px,auto,auto}
+#resultats,#ventes,#mouvements,#methode,#atelier,#prix,#equipe,#offre,#faq,.end{padding:96px 0}
+#resultats,#mouvements,#atelier,#equipe,#faq{--bg:#fffdf5}
+#ventes,#methode,#prix,#offre,.end,.stats{--bg:#131316;--mut:#c9c9cf;color:#fffdf5}
+#resultats:before,#ventes:before,#mouvements:before,#methode:before,#atelier:before,#prix:before,#equipe:before,#offre:before,#faq:before,.end:before,.stats:before{content:'';position:absolute;z-index:-1;top:-1px;bottom:-1px;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;background:var(--bg)}
+.stats{padding:44px 0}
 footer{background:#131316;color:#c9c9cf}footer a:hover{color:#ffda35}
 :is(#ventes,#methode,#prix,#offre) :is(.over,h2 em,.step b){color:#ffda35}:is(#ventes,#methode,#prix,#offre) h2 em:before{display:none}
 :is(#ventes,#methode,#prix,#offre) .step{border-color:#ffffff24}
-:is(#ventes,#methode,#prix,#offre) :is(.proof,.demo,.chips button,.cb,.book,.lancement span){color:#131316;--mut:#48484c}
+:is(#ventes,#methode,#prix,#offre) :is(.proof,.demo,.chips button,.book,.lancement span){color:#131316;--mut:#48484c}
 #methode .demo{background:#fff}#methode .demo .over{color:#131316}#methode .chips button:not(.on){background:#fff}
 #offre .link{color:#fffdf5}#offre .book:nth-child(2){background:#fffdf5}.hero .compat{background:#fff}.hero .tag svg,.included button span,.money .icon,.followers .icon{background:#ffda35}
 /* traits fins et ombres douces */
-.buy,.outline,.chips button,.badge,.compat,.proof,.demo,.trio blockquote,.team>div,.teamtot,#prix .cb,#content .book,.book,#studio3d,.compat,#agrandir,#playlist button{border-width:1px!important;border-color:#13131622!important;box-shadow:0 1px 2px #13131614,0 14px 34px -12px #13131638!important}
-:is(#ventes,#methode,#prix,#offre,.end) :is(.proof,.demo,.cb,.book,.buy,.chips button){box-shadow:0 18px 50px -18px #000!important}
+.buy,.outline,.chips button,.badge,.compat,.proof,.demo,.trio blockquote,.team>div,.teamtot,#content .book,.book,#studio3d,.compat,#agrandir,#playlist button{border-width:1px!important;border-color:#13131622!important;box-shadow:0 1px 2px #13131614,0 14px 34px -12px #13131638!important}
+:is(#ventes,#methode,#prix,#offre,.end) :is(.proof,.demo,.book,.buy,.chips button){box-shadow:0 18px 50px -18px #000!important}
 .buy:hover,.outline:hover{translate:0 -2px}.mark{box-shadow:none;transform:none}
 .orbit{opacity:.55}.sun{border-width:0;background:radial-gradient(circle at 35% 30%,#ffe98a,#ffda35 60%,#f7c91a)}
-.proof{background:linear-gradient(150deg,#ffe98a,#ffda35)!important}.teamtot{background:linear-gradient(120deg,#fff6d1,#ffeaa0)}
-em:before{inset:62% 0 6%!important;transform:none;clip-path:none;background:linear-gradient(90deg,#ffda35,#ffda3533)!important;border-radius:3px}.end em:before{display:none}
+.proof{background:#ffda35!important}.teamtot{background:#fff0b8}
+em:before{inset:62% 0 6%!important;transform:none;clip-path:none;background:#ffda35!important;border-radius:3px}.end em:before{display:none}
 #mouvements #studio3d{height:clamp(560px,84svh,780px)}
 #mouvements .center,.end .buy{margin-top:34px}#mouvements .center{display:flex;justify-content:center}
 .lancement{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0}.lancement .price{margin:0}
 .lancement span{background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}.lancement span b{display:block;font-weight:900}
-.included #tourne{display:inline-block;width:auto;height:auto;font-size:inherit;line-height:1.35;white-space:nowrap;background:linear-gradient(90deg,#ffda35,#ffe98a);border:0;border-radius:8px;padding:0 9px}
+.included #tourne{display:inline-block;width:auto;height:auto;font-size:inherit;line-height:1.35;white-space:nowrap;background:#ffda35;border:0;border-radius:8px;padding:0 9px}
 .stat b,.badge b,.gain-titre,#prix strong{font-variant-numeric:tabular-nums}
 .bande{position:relative;z-index:1;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;background:#131316;color:#ffffff8c;font-weight:600;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;padding:34px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.noir{position:relative;background:#131316;box-shadow:0 0 0 100vmax #131316;clip-path:inset(-2px -100vmax)}.b1{background:none;color:#ffffff8c}.b1:before{content:none}
 .b2{background:none;color:#1313167a}
 .bande div{display:flex;width:max-content}.bande span{flex:none;white-space:nowrap}.bande i{font-style:normal;margin:0 26px;font-size:.45em;color:#e0b400;vertical-align:.35em}
-@media(max-width:820px){#resultats,#ventes,#mouvements,#methode,#atelier,#prix,#equipe,#offre,#faq,.end{padding:200px 0 60px}#resultats:before,#ventes:before,#mouvements:before,#methode:before,#atelier:before,#prix:before,#equipe:before,#offre:before,#faq:before,.end:before{background-size:100% 160px,auto,auto}.stats{padding:130px 0 34px}.stats:before{background-size:100% 110px,auto,auto}#mouvements #studio3d{height:clamp(470px,62svh,560px)}}
+@media(max-width:820px){#resultats,#ventes,#mouvements,#methode,#atelier,#prix,#equipe,#offre,#faq,.end{padding:64px 0}.stats{padding:30px 0}#mouvements #studio3d{height:clamp(470px,62svh,560px)}}
+.hero .actions{display:inline-flex;flex-direction:column;align-items:center;gap:0}.hero .actions small{margin-top:12px}
+@media(min-width:821px){#resultats,#ventes{align-items:start}:is(#resultats,#ventes) .over{margin-top:0;line-height:1}}
+#stat{white-space:nowrap;font-size:clamp(25px,7.1vw,44px)}@media(min-width:821px){#stat{font-size:clamp(28px,3.35vw,46px)}}
+/* trois résultats en barres : longueur = montant, 336,03 € = 100 % */
+#prix .cb{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:9px 14px;background:none;border:0;border-radius:0;padding:0;margin:0 0 22px;color:#fffdf5}
+#prix .cb span{grid-area:auto;font-size:15px;text-align:right}
+#prix .cb strong{grid-area:2/1/auto/3;display:flex;align-items:center;height:48px;border-radius:14px;overflow:hidden;background:#ffffff14;color:#fffdf5;font-size:21px}
+#prix .cb strong:before{content:'';flex:none;width:var(--v);height:100%;margin-right:14px;background:#fffdf5}
+#prix .cb.max strong{position:relative}#prix .cb.max strong:before{position:absolute;inset:0;margin:0;background:#ffda35}
+#prix .cb.max strong{justify-content:flex-end;padding-right:16px;color:#131316}#prix .cb.max strong i{position:relative}
+#prix .cb strong i{font-style:normal}#prix .cb:hover strong{outline:2px solid #ffda3580;outline-offset:2px}
+@media(max-width:640px){#prix .cb span{font-size:13px}#prix .cb strong{height:44px;font-size:18px}}
+@keyframes barre{from{transform:scaleX(0)}}.anim #prix .cb strong:before{transform-origin:left}.anim #prix .cb:not(.vu) strong:before{transform:scaleX(0)}.anim #prix .cb.vu strong:before{animation:barre 1.3s .2s cubic-bezier(.2,.8,.2,1) backwards}
+.team>div{display:flex;align-items:baseline;gap:9px;white-space:nowrap}.team>div :is(b,span){display:inline;margin:0}
 /* mouvement : seulement si le visiteur accepte les animations */
 @keyframes monte{from{opacity:0;translate:0 22px}}
 @keyframes mot{from{opacity:0;translate:0 .35em;filter:blur(8px)}}
@@ -249,7 +261,7 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <main class="wrap hero"><div class="intro"><div class="tag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 18l7-7 4 4 9-10m-8 0h8v8"/></svg> Prix de lancement · 19,99 €</div>
 <h1>Anime. <br>Deviens viral. <br><em>Vends.</em><svg viewBox="0 0 65 65" width="56" fill="none" stroke="#151419" stroke-width="6" stroke-linecap="round"><path d="M8 32L18 6M22 40L49 17M28 52L57 47"/></svg></h1><p><strong>Tous mes outils pour créer tes vidéos 3D avec Claude.</strong> Choisis un animal, écris ton histoire et donne-lui vie, de la première scène à la vidéo verticale terminée.</p>
 <div class="included"><a href="#mouvements"><b>Aujourd’hui, anime <span id="tourne">un renard</span></b></a><button data-learn>Le kit de création + la formation <span>+</span></button></div>
-<div class="compat tel">Sur ordinateur · Formation en français</div><div class="compat">Claude Pro ou Max requis, vendu séparément</div><div class="row actions"><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><button class="watch" data-film><i><i class="tri"></i></i>Voir un exemple</button></div><small>Paiement unique · Ensuite 49,99 €</small></div><div class="stage">
+<div class="compat tel">Sur ordinateur · Formation en français</div><div class="compat">Claude Pro ou Max requis, vendu séparément</div><div class="row actions"><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><small>Paiement unique · Ensuite 49,99 €</small></div></div><div class="stage">
 <div class="sun"></div><svg class="orbit" viewBox="0 0 510 500" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M54 88q29 1 36-42 2 39 34 40-30 6-34 40-6-34-36-38Z" fill="#ffda32"/><path d="M408 395q26 0 33-36 3 33 33 36-29 5-33 38-5-32-33-38Z" fill="#ffda32"/><path d="M453 340l7 10 14 2-12 8-2 12-6-12-13-3 11-5Z" fill="black"/><path d="M41 280q-38-38-11-50t-2 24q-15 17 10 36m448-94 18-11m-21-5 12-17" stroke-linecap="round"/></svg>
 <div class="phone"><video muted playsinline preload="auto" id="reel"></video><div class="bar"><span id="format"></span><button aria-label="Agrandir la vidéo" id="expand"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button></div><button id="pause" aria-label="Pause">Ⅱ</button><div class="track"><div></div></div></div>
 <a class="badge followers" href="#resultats"><span class="icon">♥</span><div><b>3,5 M de vues</b>en 30 jours</div></a>
@@ -258,7 +270,7 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <div class="wrap"><div class="stats">
 <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></svg><div><b>3,5 M</b><span>de vues en 30 jours</span></div></div>
 <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 7 0 0 1 16 0M16 4q8 4 0 8m2 3q5 1 5 6"/></svg><div><b>152,3 K</b><span>J’aime</span></div></div>
-<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg><div><b>2 600</b><span>partages</span></div></div></div><div class="noir"><div class="bande b1" aria-hidden="true"><div><span>Chat<i>●</i>Léopard des neiges<i>●</i>Renard<i>●</i>Lapine<i>●</i>Ours brun<i>●</i>Éléphant<i>●</i>Girafe<i>●</i>Chat<i>●</i>Léopard des neiges<i>●</i>Renard<i>●</i>Lapine<i>●</i>Ours brun<i>●</i>Éléphant<i>●</i>Girafe<i>●</i>Chat<i>●</i>Léopard des neiges<i>●</i>Renard<i>●</i>Lapine<i>●</i>Ours brun<i>●</i>Éléphant<i>●</i>Girafe<i>●</i></span><span>Chat<i>●</i>Léopard des neiges<i>●</i>Renard<i>●</i>Lapine<i>●</i>Ours brun<i>●</i>Éléphant<i>●</i>Girafe<i>●</i>Chat<i>●</i>Léopard des neiges<i>●</i>Renard<i>●</i>Lapine<i>●</i>Ours brun<i>●</i>Éléphant<i>●</i>Girafe<i>●</i>Chat<i>●</i>Léopard des neiges<i>●</i>Renard<i>●</i>Lapine<i>●</i>Ours brun<i>●</i>Éléphant<i>●</i>Girafe<i>●</i></span></div></div></div><section class="block split" id="resultats">
+<div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg><div><b>2 600</b><span>partages</span></div></div></div><section class="block split" id="resultats">
 <button class="proof" id="agrandir" aria-label="Agrandir la capture"><img src="resultats/vues.png" alt="Statistiques TikTok sur 60 jours"><small>＋ Agrandir la capture</small></button>
 <div><div class="over">Mes résultats sur TikTok</div>
 <div aria-live="polite"><h2 id="stat"></h2><p id="periode"></p></div>
@@ -273,12 +285,12 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <section class="block" id="mouvements" aria-labelledby="titre-animaux">
 <div class="over">Animation 3D</div><h2 id="titre-animaux">Les animaux <em>en mouvement.</em></h2>
 <p>Change d’animal, choisis son mouvement, puis fais-le tourner du doigt ou à la souris. Ces sept animaux sont dans le kit.</p>
-<iframe loading="lazy" id="studio3d" title="Choisir et animer un animal en 3D" src="animaux/index.html?v=8"></iframe><div class="center"><button class="buy" data-pay>Je veux ces animaux · 19,99 €</button></div></section><section class="block split" id="methode"><div><div class="over">De l’idée à la publication</div><h2>Tu écris en français.<br><em>Claude anime.</em></h2><p>Le kit donne à Claude les animaux, les décors et les instructions pour animer les scènes et caler les images sur ta voix. Tu valides le résultat à chaque étape.</p><div class="step"><b>1</b> Ouvre le dossier du kit dans l’onglet Code de Claude sur ton ordinateur.</div><div class="step"><b>2</b> Choisis ton idée, puis valide le texte et les images de chaque plan.</div><div class="step"><b>3</b> Enregistre ta voix et demande à Claude une première version à regarder.</div></div><div><div class="box demo"><video id="sample" muted loop playsinline controls preload="none"></video><div><div class="over">Exemple de demande</div><p id="prompt"></p><button class="link" id="copy">Copier la phrase</button></div></div><div id="ideas" class="chips"></div></div></section>
-<section class="block" id="atelier"><div class="over">Le travail derrière le kit</div><h2>Les réglages sont prêts. <em>À toi de raconter.</em></h2><p>Le kit contient sept animaux 3D, trois décors et les outils pour les mettre en mouvement. La formation t’apprend à découper le récit en plans, à synchroniser ta voix et à corriger le premier montage.</p>
+<iframe loading="lazy" id="studio3d" title="Choisir et animer un animal en 3D" src="animaux/index.html?v=9"></iframe><div class="center"><button class="buy" data-pay>Je veux ces animaux · 19,99 €</button></div></section><section class="block split" id="methode"><div><div class="over">De l’idée à la publication</div><h2>Tu écris en français.<br><em>Claude anime.</em></h2><p>Le kit donne à Claude les animaux, les décors et les instructions pour animer les scènes et caler les images sur ta voix. Tu valides le résultat à chaque étape.</p><div class="step"><b>1</b> Ouvre le dossier du kit dans l’onglet Code de Claude sur ton ordinateur.</div><div class="step"><b>2</b> Choisis ton idée, puis valide le texte et les images de chaque plan.</div><div class="step"><b>3</b> Enregistre ta voix et demande à Claude une première version à regarder.</div></div><div><div class="box demo"><video id="sample" muted loop playsinline controls preload="none"></video><div><div class="over">Exemple de demande</div><p id="prompt"></p><button class="link" id="copy">Copier la phrase</button></div></div><div id="ideas" class="chips"></div></div></section>
+<section class="block" id="atelier"><div class="over">Le travail derrière le kit</div><h2>Les réglages sont prêts. <em>À toi de raconter.</em></h2><p>Le kit contient sept animaux 3D, trois décors et les outils pour les mettre en mouvement. La formation t’apprend à découper le récit en plans, à synchroniser ta voix et à corriger le premier montage.</p>
 <div class="row"><button class="link" data-book="1">Explorer le kit</button><button class="outline" data-clip="exemple-du-kit">Voir le film du kit</button></div>
 <h3 class="reviews">Trois consignes à essayer avec Claude</h3><div class="trio"><blockquote>« Propose-moi trois idées de vidéos avec les animaux du kit. »<small>L’idée</small></blockquote><blockquote>« Plan 3 : rapproche la caméra de la tête quand je dis “oreilles”. »<small>Les plans</small></blockquote><blockquote>« Le mot “saute” arrive trop tôt, il est à 12,4 secondes. Corrige-le. »<small>Le calage</small></blockquote></div></section>
 <section class="block" id="prix"><div class="over">Compare les résultats</div><h2>Trois vidéos. <em>Trois résultats.</em></h2><p>Voici les récompenses de trois publications au 20 décembre 2026. Sélectionne une ligne pour voir la capture correspondante.</p>
-<div class="cmp"><button class="cb" data-stat="4"><b>12 déc. 2026</b><span>96 400 vues admissibles</span><strong>114,42 €</strong></button><button class="cb" data-stat="6"><b>18 déc. 2026</b><span>73 900 vues admissibles</span><strong>112,10 €</strong></button><button class="cb" data-stat="5"><b>30 nov. 2026</b><span>278 700 vues admissibles</span><strong>336,03 €</strong></button></div><small>Ces résultats personnels ne garantissent aucun revenu.</small></section>
+<div class="cmp"><button class="cb" style="--v:34.1%" data-stat="4"><b>12 déc. 2026</b><span>96 400 vues admissibles</span><strong><i>114,42 €</i></strong></button><button class="cb" style="--v:33.4%" data-stat="6"><b>18 déc. 2026</b><span>73 900 vues admissibles</span><strong><i>112,10 €</i></strong></button><button class="cb max" style="--v:100%" data-stat="5"><b>30 nov. 2026</b><span>278 700 vues admissibles</span><strong><i>336,03 €</i></strong></button></div><small>Ces résultats personnels ne garantissent aucun revenu.</small></section>
 <section class="block" id="equipe"><div class="over">Fais le calcul</div><h2>Une seule méthode. <em>Autant de vidéos que tu veux.</em></h2><p>Le prix du kit reste le même à chaque épisode. Combien de vidéos veux-tu réaliser ?</p>
 <div class="team"><div><b>1</b><span>kit de création 3D</span></div><div><b>1</b><span>formation pas à pas</span></div><div><b>19,99 €</b><span>en une seule fois</span></div></div>
 <input type="range" min="1" max="100" value="10" id="quantite" aria-label="Nombre de vidéos">
@@ -320,7 +332,7 @@ stats.forEach(([label,file,value,unit,detail])=>{
   capture.src='resultats/'+file
   capture.alt=file==='vues.png'?'Bilan TikTok du 22 octobre au 20 décembre 2026':'TikTok · '+value+' '+unit
   $('#stat').classList.toggle('gain-titre',file==='decembre.png')
-  $('#stat').innerHTML=value+(file==='decembre.png'?' ':'<br>')+'<em>'+unit+'</em>'
+  $('#stat').innerHTML=value+' '+'<em>'+unit+'</em>'
   $('#periode').textContent=detail
  }
  $('#captures').append(b)
@@ -413,18 +425,25 @@ selectClip(0,!matchMedia('(prefers-reduced-motion: reduce)').matches)
 // textes, cartes et chiffres animés à l'arrivée à l'écran
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
  const mots=(el,c={n:0})=>{for(const x of [...el.childNodes]){if(x.nodeType===1&&x.tagName!=='svg'&&x.tagName!=='BR')mots(x,c);else if(x.nodeType===3)x.replaceWith(...x.data.split(/([ \n]+)/).filter(Boolean).map(t=>{if(!t.trim())return t;const s=document.createElement('span');s.className='mot';s.style.setProperty('--n',c.n++);s.textContent=t;return s}))}}
- const compter=el=>{const t=el.firstChild,fin=t.data,m=fin.match(/\d[\d\s]*(?:,\d+)?/);if(!m)return
-  const but=parseFloat(m[0].replace(/\s/g,'').replace(',','.')),d=(m[0].split(',')[1]||'').length,debut=performance.now()
-  el.style.minWidth=el.offsetWidth+'px'
-  const pas=x=>{const k=Math.min(1,Math.max(0,(x-debut)/1600));t.data=k<1?fin.replace(m[0],(but*(1-(1-k)**4)).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})):fin;if(k<1)requestAnimationFrame(pas)}
-  requestAnimationFrame(pas)}
- const titres=[...document.querySelectorAll('h1,section h2:not(#stat):not(.gain-titre)')],chiffres=[...document.querySelectorAll('.stat b,.badge b,.gain-titre,#prix strong')]
+ // le compteur avance image par image : un chargement lent ne le fait plus sauter à la fin
+ const compter=el=>{const t=el.firstChild,fin=t.data,m=fin.match(/\d[\d\s]*(?:,\d+)?/);if(!m)return()=>{}
+  const but=parseFloat(m[0].replace(/\s/g,'').replace(',','.')),d=(m[0].split(',')[1]||'').length
+  const ecrire=k=>t.data=k<1?fin.replace(m[0].trim(),(but*(1-(1-k)**3)).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})):fin
+  let tour=0
+  ecrire(0)
+  return()=>{const moi=++tour;let k=0,avant=0
+   const pas=x=>{if(moi!==tour)return;k=Math.min(1,k+(avant?Math.min(50,x-avant):0)/2200);avant=x;ecrire(k);if(k<1)requestAnimationFrame(pas)}
+   requestAnimationFrame(pas)}}
+ const titres=[...document.querySelectorAll('h1,section h2:not(#stat):not(.gain-titre)')],chiffres=[...document.querySelectorAll('.stat b,.badge b,.gain-titre,#prix strong i')]
  const cartes=[...document.querySelectorAll('.over,.split>*,.block>p,.step,.trio blockquote,.team>div,.cb,.teamtot,details,.lancement,#studio3d')]
  titres.forEach(t=>{mots(t);t.classList.add('titre')})
  cartes.forEach(c=>{c.classList.add('ap');c.style.setProperty('--i',[...c.parentNode.children].filter(x=>x.className===c.className).indexOf(c)%6)})
  document.documentElement.classList.add('anim')
- const oeil=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting)return;oeil.unobserve(e.target);e.target.classList.add('vu');if(chiffres.includes(e.target))compter(e.target)}),{rootMargin:'0px 0px -8% 0px'})
- ;[...titres,...cartes,...chiffres].forEach(x=>oeil.observe(x))
+ const oeil=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting)return;oeil.unobserve(e.target);e.target.classList.add('vu')}),{rootMargin:'0px 0px -8% 0px'})
+ ;[...titres,...cartes].forEach(x=>oeil.observe(x))
+ // les chiffres repartent de zéro à chaque passage à l'écran
+ const lancer=new Map(chiffres.map(x=>[x,compter(x)])),compteurs=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting)lancer.get(e.target)()}),{rootMargin:'0px 0px -12% 0px'})
+ chiffres.forEach(x=>compteurs.observe(x))
  const noms=['un renard','une girafe','un ours','un chat','une lapine','un éléphant','un léopard'];let n=0
  setInterval(()=>{const t=$('#tourne');t.textContent=noms[++n%noms.length];t.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'ease-out'})},2200)
  $('#captures').addEventListener('click',()=>$('#stat').animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out'}))
