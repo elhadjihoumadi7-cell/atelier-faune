@@ -246,7 +246,9 @@ em:before{inset:62% 0 6%!important;transform:none;clip-path:none;background:#ffd
 .anim :is(.trio blockquote,.team>div,.proof,.book){transition:translate .25s,rotate .25s}.anim :is(.trio blockquote,.team>div,.proof,.book):hover{translate:0 -4px}
 @supports(animation-timeline:scroll()){.anim .notice:after{content:'';position:absolute;inset:auto 0 0;height:4px;background:#ffda35;transform-origin:left;animation:avance linear backwards;animation-timeline:scroll(root)}}
 .anim details.ap.vu{animation-delay:0s}
-#pay :is(.paysheet,.precap,.pgets li,.ptrust div,.pproof,.pans,.pwhy button,.pv,.pgets li i){border-width:1px;border-color:#13131622}#pay .precap{box-shadow:0 14px 34px -14px #13131640!important}#pay .paysheet{box-shadow:0 30px 90px -20px #000}#pay .ptop{border-bottom:1px solid #13131618}#pay .precap .pp em{background:#131316;color:#ffda35;border:0}#pay .pproof{background:#fff6d1}
+/* page de paiement : même style franc que les boutons */
+#pay .tag{background:#131316;color:#ffda35!important}#pay .precap .pp em{background:#ffda35;border:1.5px solid #131316;color:#131316}#pay .pproof{background:#fff1b1}#pay .pproof b{color:#131316}#pay .purg{margin-bottom:12px}#pay .ptop+.pin{padding-top:14px}
+#pay .pform{padding:14px;margin-bottom:14px}#pay .pform .checkout-link{margin-top:0}#pay .checkout-link[hidden]{display:none}#pay .pform .pnote{margin-top:14px}#pay .plegal{margin-top:18px}#checkout:empty{display:none}
 </style></head>
 <style>
 .blank,video:not([src]),img[data-slot],.tile{background:#e5e3dd}
@@ -303,11 +305,11 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 </div><section class="block faq wrap" id="faq"><div class="over">Questions fréquentes</div><h2>Avant de te lancer</h2><div id="questions"></div></section><section class="end center"><h2>Quelle sera <em>ta première vidéo ?</em></h2><button class="buy" data-pay>Je veux la méthode · 19,99 €</button><small>Kit et formation · Paiement unique</small></section><footer><a href="#haut">Méthode Animation</a><a href="#offre">Contenu</a><a href="#faq">FAQ</a><a href="mailto:contact@lilianederochefort.com">Contact</a></footer><dialog><button class="close" aria-label="Fermer">×</button><div id="content"></div></dialog><div id="pay" aria-hidden="true">
  <div class="paysheet" role="dialog" aria-label="Paiement">
   <div class="ptop"><button type="button" id="payclose">← Retour</button><span class="lock"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M7 0a4 4 0 0 0-4 4v3H2a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1V4a4 4 0 0 0-4-4zm-2 7V4a2 2 0 1 1 4 0v3z"/></svg>Paiement sécurisé</span></div>
-  <div class="pin">   <div class="precap">
+  <div class="pin"><div class="purg"><span>🎬 Prix de lancement</span><span class="cd">ensuite 49,99 €</span></div>   <div class="precap">
     <div class="pv"><video poster="images/exemple-du-kit.jpg" src="extraits/exemple-du-kit.mp4" muted loop playsinline preload="none"></video></div><div><h2>Méthode Animation</h2><small>7 animaux 3D · 3 décors · formation en français</small><div class="pp"><b>19,99 €</b><em>Lancement</em></div><small>Ensuite 49,99 €. Un seul paiement, pas d’abonnement.</small></div></div>
-<ul class="pgets"><li><i>1</i><div><b>Le kit 3D</b><br><span>Sept animaux, trois décors, et les outils pour les animer avec Claude.</span></div></li><li><i>2</i><div><b>La formation en français</b><br><span>De l’installation à la publication, étape par étape.</span></div></li><li><i>3</i><div><b>Deux films d’exemple</b><br><span>Pour comprendre comment tout s’assemble.</span></div></li><li><i>4</i><div><b>Les phrases à copier</b><br><span>Pour créer et corriger tes plans avec Claude.</span></div></li></ul>
-<a class="checkout-link" href="https://buy.stripe.com/9B6aEZ0IZ6qA0gs7Qw3cc00">Payer 19,99 €</a>
-<p class="pnote">Paiement sur la page sécurisée de Stripe. Il te faut aussi un ordinateur et un abonnement Claude Pro ou Max, vendu séparément.</p>
+<ul class="pgets"><li><i>1</i><div><b>Le kit 3D</b><br><span>Sept animaux, trois décors, et les outils pour les animer avec Claude.</span></div></li><li><i>2</i><div><b>La formation en français <span class="tag">INCLUSE</span></b><br><span>De l’installation à la publication, étape par étape.</span></div></li><li><i>3</i><div><b>Deux films d’exemple <span class="tag">INCLUS</span></b><br><span>Pour comprendre comment tout s’assemble.</span></div></li><li><i>4</i><div><b>Les phrases à copier <span class="tag">INCLUSES</span></b><br><span>Pour créer et corriger tes plans avec Claude.</span></div></li></ul>
+<div class="pform"><div id="checkout"></div><a class="checkout-link" href="https://buy.stripe.com/9B6aEZ0IZ6qA0gs7Qw3cc00">Payer 19,99 €</a>
+<p class="pnote">Paiement sécurisé par Stripe. Il te faut aussi un ordinateur et un abonnement Claude Pro ou Max, vendu séparément.</p></div>
 <div class="ptrust"><div><b>📩</b><strong>Reçu tout de suite</strong>par e-mail</div><div><b>🔒</b><strong>Stripe</strong>Carte bancaire, Klarna</div><div><b>🤝</b><strong>Un souci de fichier ?</strong>Je te le renvoie</div></div>
 <div class="pproof"><b>1 015,89 €</b><span>Mes <strong>récompenses TikTok</strong> du 1ᵉʳ au 20 décembre 2026. Résultat personnel, sans garantie pour toi.</span></div>
 <div class="pfaq"><h3>Une question avant de payer ?</h3><div class="pwhy" id="pwhy"></div><div class="pans" id="pans" aria-live="polite"></div></div>
@@ -369,7 +371,7 @@ if('book' in d||'learn' in d){
  const pages=[['La formation','Ouvre FORMATION.html dans ton navigateur. Elle est en français et suit l’ordre du travail : l’installation, l’idée, le texte, les plans, la voix, le rendu, la publication et l’aide.'],['Le kit de création','Sept animaux : chat, léopard des neiges, renard, lapine, ours brun, éléphant et girafe. Trois décors : la forêt, la prairie et la savane. Tu ouvres le dossier dans l’onglet Code de Claude, et tu lui parles en français.']]
  modal(('learn' in d?pages:[pages[+d.book]]).map(([title,desc])=>'<h3>'+title+'</h3><p>'+desc+'</p>').join('')+'<p>Sur ordinateur, avec Claude Pro ou Max à souscrire séparément.</p>')
 }
-if('pay' in d){$('#pay').classList.add('on');$('#pay').setAttribute('aria-hidden','false');$('#payclose').focus()}
+if('pay' in d){$('#pay').classList.add('on');$('#pay').setAttribute('aria-hidden','false');$('#payclose').focus();formulaire()}
 })
 function closePay(){$('#pay').classList.remove('on');$('#pay').setAttribute('aria-hidden','true')}
 $('#payclose').onclick=closePay
@@ -453,5 +455,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
  setInterval(()=>{const t=$('#tourne');t.textContent=noms[++n%noms.length];t.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'ease-out'})},2200)
  $('#captures').addEventListener('click',()=>$('#stat').animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out'}))
 }
+
+// formulaire Stripe dans la page ; au moindre souci, le bouton vers la page Stripe reste affiché
+let charge
+function formulaire(){if(location.protocol!=='https:'||charge)return
+ charge=(async()=>{
+  const r=await fetch('https://methode-animation-livraison.lilianederochefort.workers.dev/payer',{method:'POST'});if(!r.ok)throw new Error('paiement '+r.status)
+  const {cle,secret}=await r.json()
+  await new Promise((ok,non)=>{const s=document.createElement('script');s.src='https://js.stripe.com/endive/stripe.js';s.onload=ok;s.onerror=non;document.head.append(s)})
+  const c=await Stripe(cle).createEmbeddedCheckoutPage({fetchClientSecret:async()=>secret})
+  c.mount('#checkout');$('.checkout-link').hidden=true
+ })().catch(()=>{charge=null})}
 </script>
 </body></html>
