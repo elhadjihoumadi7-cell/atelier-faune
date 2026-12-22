@@ -292,7 +292,7 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <section class="block" id="mouvements" aria-labelledby="titre-animaux">
 <div class="over">Animation 3D</div><h2 id="titre-animaux">Les animaux <em>en mouvement.</em></h2>
 <p>Change d’animal, choisis son mouvement, puis fais-le tourner du doigt ou à la souris.</p>
-<iframe loading="lazy" id="studio3d" title="Choisir et animer un animal en 3D" src="animaux/index.html?v=9"></iframe><div class="center"><button class="buy" data-pay>Je veux la méthode · 19,99 €</button></div></section><section class="block split" id="methode"><div><div class="over">De l’idée à la publication</div><h2>Tu écris en français.<br><em>Claude anime.</em></h2><p>Le kit donne à Claude les animaux, les décors et les instructions pour animer les scènes et caler les images sur ta voix. Tu valides le résultat à chaque étape.</p><div class="step"><b>1</b> Ouvre le dossier du kit dans l’onglet Code de Claude sur ton ordinateur.</div><div class="step"><b>2</b> Choisis ton idée, puis valide le texte et les images de chaque plan.</div><div class="step"><b>3</b> Enregistre ta voix et demande à Claude une première version à regarder.</div></div><div><div class="box demo"><video id="sample" muted loop playsinline controls preload="none"></video><div><div class="over">Exemple de demande</div><p id="prompt" class="court"></p><button class="suite" data-suite>Lire la suite</button></div></div><div id="ideas" class="chips"></div></div></section>
+<iframe loading="lazy" id="studio3d" title="Choisir et animer un animal en 3D" src="animaux/index.html?v=9"></iframe><div class="center"><button class="buy" data-pay>Je veux la méthode · 19,99 €</button></div></section><section class="block split" id="methode"><div><div class="over">De l’idée à la publication</div><h2>Tu écris ton idée.<br><em>Claude anime.</em></h2><p>Le kit donne à Claude les animaux, les décors et les instructions pour animer les scènes et caler les images sur ta voix. Tu valides le résultat à chaque étape.</p><div class="step"><b>1</b> Ouvre le dossier du kit dans l’onglet Code de Claude sur ton ordinateur.</div><div class="step"><b>2</b> Choisis ton idée, puis valide le texte et les images de chaque plan.</div><div class="step"><b>3</b> Enregistre ta voix et demande à Claude une première version à regarder.</div></div><div><div class="box demo"><video id="sample" muted loop playsinline controls preload="none"></video><div><div class="over">Exemple de demande</div><p id="prompt" class="court"></p><button class="suite" data-suite>Lire la suite</button></div></div><div id="ideas" class="chips"></div></div></section>
 <section class="block" id="atelier"><div class="over">Le travail derrière le kit</div><h2>Les réglages sont prêts. <em>À toi de raconter.</em></h2><p>Il y a des animaux en 3D, des décors et tous les outils pour les mettre en mouvement. La formation te montre comment passer de ton idée à une vidéo terminée, étape par étape.</p>
 <div class="row"><button class="link" data-book="1">Explorer le kit</button><button class="outline" data-clip="panthere-des-neiges">Voir une vidéo</button></div>
 <h3 class="reviews">Demande ce que tu veux à Claude</h3><p>Tu écris avec tes mots. Voici quelques exemples.</p><div class="trio"><blockquote>« Crée un nouvel animal : un loup gris qui hurle à la lune. »<small>Ton animal</small></blockquote><blockquote>« Propose-moi dix idées de vidéos qu’on regarde jusqu’au bout. »<small>Les idées</small></blockquote><blockquote>« Transforme le chat en léopard des neiges quand je dis “devient”. »<small>La transformation</small></blockquote><blockquote>« Passe la scène sous la pluie, avec le vent dans les arbres. »<small>L’ambiance</small></blockquote><blockquote>« Rapproche la caméra de la tête quand je dis “oreilles”. »<small>La caméra</small></blockquote><blockquote>« Le mot “saute” arrive trop tôt. Corrige-le. »<small>Le calage</small></blockquote></div></section>
@@ -369,7 +369,7 @@ if('idea'in d)idea(+d.idea)
 if('suite'in d)b.textContent=b.previousElementSibling.classList.toggle('court')?'Lire la suite':'Réduire'
 if('clip'in d||'film'in d)movie(d.clip||clips[current][0])
 if('book' in d||'learn' in d){
- const pages=[['La formation','Ouvre FORMATION.html dans ton navigateur. Elle est en français et suit l’ordre du travail : l’installation, l’idée, le texte, les plans, la voix, le rendu, la publication et l’aide.'],['Le kit de création','Des animaux prêts à animer, des décors et tous les outils pour fabriquer tes vidéos. Tu dis à Claude ce que tu veux en français, et il crée la scène avec toi. Tu peux partir des animaux du kit ou en inventer d’autres.']]
+ const pages=[['La formation','Ouvre FORMATION.html dans ton navigateur. Elle est en français et suit l’ordre du travail : l’installation, l’idée, le texte, les plans, la voix, le rendu, la publication et l’aide.'],['Le kit de création','Des animaux prêts à animer, des décors et tous les outils pour fabriquer tes vidéos. Tu dis à Claude ce que tu veux, et il crée la scène avec toi. Tu peux partir des animaux du kit ou en inventer d’autres.']]
  modal(('learn' in d?pages:[pages[+d.book]]).map(([title,desc])=>'<h3>'+title+'</h3><p>'+desc+'</p>').join(''))
 }
 if('pay' in d){dialog.close();$('#pay').classList.add('on');$('#pay').setAttribute('aria-hidden','false');$('#payclose').focus();formulaire()}
@@ -378,24 +378,21 @@ function closePay(){$('#pay').classList.remove('on');$('#pay').setAttribute('ari
 $('#payclose').onclick=closePay
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePay()})
 $('#questions').innerHTML=[
-['Je débute. Par où commencer ?','Décompresse le dossier et ouvre FORMATION.html dans ton navigateur. La première étape t’aide à installer le kit, sans rien coder.'],
-['Puis-je travailler depuis mon téléphone ?','Un ordinateur est conseillé, Mac ou PC, car le kit est lourd : prévois 3 Go d’espace libre. Sur téléphone, ce sera difficile. Ensuite, tu publies ta vidéo depuis ton téléphone.'],
-['Quelle version de Claude me faut-il ?','L’application Claude pour ordinateur, avec un abonnement Pro ou Max que tu prends directement chez Claude.'],
-['La formation est-elle en français ?','Oui, la formation et le kit sont en français. Tu parles aussi à Claude en français.'],
-['Quels animaux sont inclus ?','Pour démarrer tout de suite, tu as le chat, le léopard des neiges, le renard, la lapine, l’ours brun, l’éléphant et la girafe. Ensuite, tu peux créer les tiens avec Claude. Les autres animaux que tu vois sur cette page viennent de mes propres vidéos.'],
-['Puis-je ajouter un autre animal ?','Oui. Décris ton animal à Claude et construis-le avec lui. C’est plus long qu’avec un animal déjà prêt, alors commence par un de ceux du kit.'],
-['Dois-je enregistrer ma voix ?','Tu peux utiliser ton téléphone, ton micro ou le service de voix de ton choix.'],
-['Comment modifier un plan ?','Donne à Claude le numéro du plan et le changement attendu. Par exemple : « Plan 3 : rapproche la caméra de la tête. »'],
-['Combien de temps prend une vidéo ?','Le rendu final prend de quelques minutes à plus d’une heure, selon la durée de la vidéo et ton ordinateur. Pour aller vite, commence par une vidéo courte.'],
-['Est-ce que je peux monétiser mes vidéos ?','Oui, les vidéos que tu fabriques t’appartiennent. Mes chiffres sont les miens : les tiens dépendront de tes vidéos et des règles de chaque plateforme.'],
-['Puis-je partager ou revendre le kit ?','Non, le kit et la formation sont réservés à l’acheteur.'],
-['Que vais-je recevoir ?','Un fichier ZIP de 43 Mo qui contient le kit et la formation. Le lien arrive par e-mail à l’adresse saisie lors du paiement, et reste valable 7 jours.'],
-['Est-ce un abonnement ?','Non. Tu paies une fois 19,99 € pour le kit et la formation.']
+['Je débute, c’est pour moi ?','Oui. Tu n’as rien à coder : tu écris ce que tu veux à Claude et il s’occupe du reste. La formation te guide pas à pas, de l’installation à ta première vidéo.'],
+['Quels animaux je peux animer ?','Ceux que tu veux. Le chat, le léopard des neiges, le renard, la lapine, l’ours, l’éléphant et la girafe sont déjà prêts. Pour les autres, décris ton animal à Claude et crée-le avec lui.'],
+['Je peux faire des vidéos dans une autre langue ?','Oui. Parle à Claude dans ta langue et fais tes vidéos en français, en anglais, en allemand… La formation, elle, est écrite en français.'],
+['De quoi ai-je besoin ?','D’un ordinateur, Mac ou PC, avec 3 Go d’espace libre, et de l’application Claude avec un abonnement Pro ou Max. Un ordinateur est conseillé : sur téléphone, ce sera difficile.'],
+['Combien de temps prend une vidéo ?','Une vidéo courte peut être fabriquée en quelques minutes. Une plus longue peut prendre plus d’une heure : tu la lances et tu fais autre chose pendant ce temps.'],
+['Comment je change quelque chose ?','Tu le dis à Claude, tout simplement. Par exemple : « Plan 3 : rapproche la caméra de la tête. »'],
+['Et pour la voix ?','Comme tu préfères : ta propre voix enregistrée au téléphone, ou un service de voix. Les images et les sous-titres se calent dessus.'],
+['Je peux gagner de l’argent avec mes vidéos ?','Oui. Les vidéos que tu crées t’appartiennent, et tu peux les monétiser sur TikTok, YouTube ou ailleurs, selon les règles de chaque plateforme.'],
+['Comment je reçois le kit ?','Tout de suite après ton paiement, par téléchargement et par e-mail. Le lien reste valable 7 jours.'],
+['C’est un abonnement ?','Non. Tu paies 19,99 € une seule fois, et tu gardes le kit et la formation.']
 ].map(([q,a])=>'<details><summary>'+q.replace(' ?',' ?')+'</summary><p>'+a+'</p></details>').join('')
 const why=[
-['Il me faut un ordinateur ?','Un ordinateur est conseillé, Mac ou PC, car le kit est lourd : prévois 3 Go d’espace libre. Sur téléphone, ce sera difficile.'],
+['Il me faut un ordinateur ?','C’est conseillé : un Mac ou un PC, avec 3 Go d’espace libre. Sur téléphone, ce sera difficile.'],
 ['Quel Claude me faut-il ?','Claude Pro ou Max, un abonnement que tu prends directement chez Claude. Le kit, lui, se paie une seule fois.'],
-['Je n’y connais rien','Tu n’as rien à coder. Tu écris à Claude en français, et la formation te donne les phrases à copier.'],
+['Je n’y connais rien','Tu n’as rien à coder. Tu écris à Claude avec tes mots, et la formation te donne les phrases à copier.'],
 ['Comment je le reçois ?','Dès que Stripe confirme ton paiement, le téléchargement s’ouvre. Tu reçois aussi un e-mail avec un lien valable 7 jours.'],
 ['C’est sûr ?','Le paiement se fait chez Stripe. Je ne vois jamais ton numéro de carte.']]
 $('#pwhy').innerHTML=why.map(([q],i)=>'<button type="button" aria-pressed="false" data-why="'+i+'">'+q+'</button>').join('')
