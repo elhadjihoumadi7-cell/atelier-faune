@@ -131,7 +131,6 @@ html.lock{overflow:hidden}
 .pwhy button[aria-pressed=true]{background:var(--gold);color:#15112E;border-color:var(--gold)}
 .pans{margin-top:10px;color:var(--mute);font-size:14.5px;display:none;padding:14px;border-radius:14px;background:rgba(255,255,255,.04)}
 .pans.on{display:block}.pans strong{color:var(--text)}.pans p+p{margin-top:8px}
-.plegal{margin-top:18px;text-align:center;font-size:12px;color:var(--mute)}.plegal a{color:var(--mute)}
 </style><style id="clubcss">
 #club{margin:48px auto}
 #club .clubbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#e6dfff;border:2px solid var(--ink);box-shadow:4px 4px var(--ink);border-radius:22px;padding:28px}
@@ -248,7 +247,7 @@ em:before{inset:62% 0 6%!important;transform:none;clip-path:none;background:#ffd
 .anim details.ap.vu{animation-delay:0s}
 /* page de paiement : même style franc que les boutons */
 #pay .tag{background:#131316;color:#ffda35!important}#pay .precap .pp em{background:#ffda35;border:1.5px solid #131316;color:#131316}#pay .pproof{background:#fff1b1}#pay .pproof b{color:#131316}#pay .purg{margin-bottom:12px}#pay .ptop+.pin{padding-top:14px}
-#pay .pform{padding:14px;margin-bottom:14px}#pay .pform .checkout-link{margin-top:0}#pay .checkout-link[hidden]{display:none}#pay .pform .pnote{margin-top:14px}#pay .plegal{margin-top:18px}#checkout:empty{display:none}
+#pay .pform{padding:14px;margin-bottom:14px}#pay .pform .checkout-link{margin-top:0}#pay .checkout-link[hidden]{display:none}#pay .pform .pnote{margin-top:14px}#checkout:empty{display:none}
 </style></head>
 <style>
 .blank,video:not([src]),img[data-slot],.tile{background:#e5e3dd}
@@ -312,8 +311,7 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <p class="pnote">Paiement sécurisé par Stripe. Le kit s’utilise sur ordinateur, avec ton abonnement Claude Pro ou Max.</p></div>
 <div class="ptrust"><div><b>📩</b><strong>Reçu tout de suite</strong>par e-mail</div><div><b>🔒</b><strong>Stripe</strong>Carte bancaire, Klarna</div><div><b>🤝</b><strong>Un souci de fichier ?</strong>Je te le renvoie</div></div>
 <div class="pproof"><b>1 015,89 €</b><span>Mes <strong>récompenses TikTok</strong> en 20 jours, du 1ᵉʳ au 20 décembre 2026.</span></div>
-<div class="pfaq"><h3>Une question avant de payer ?</h3><div class="pwhy" id="pwhy"></div><div class="pans" id="pans" aria-live="polite"></div></div>
-<p class="plegal">Aide : <a href="mailto:contact@lilianederochefort.com">contact@lilianederochefort.com</a></p></div></div></div>
+<div class="pfaq"><h3>Une question avant de payer ?</h3><div class="pwhy" id="pwhy"></div><div class="pans" id="pans" aria-live="polite"></div></div></div></div></div>
 <script>
 const $=q=>document.querySelector(q),dialog=$('dialog'),content=$('#content'),sample=$('#sample')
 const list=[["panthere-des-neiges", "Chat des neiges", 0, "Lâche un chat sur l’Everest. Il gèle d’un coup, raide comme un esquimau glacé, puis sa fourrure épaissit et il devient un léopard des neiges. Finis en gros plan sur ses taches, avec « 12 cm » à l’écran."], ["cochon-de-l-enfer", "Cochon de l’enfer", 0, "Un cochon essaie de casser un os et ses dents se brisent comme de la craie. Quand je dis « alors », sa tête s’allonge d’un coup et des dents broyeuses poussent. Finis en très gros plan, gueule ouverte."], ["narval", "Narval", 1, "Un dauphin plonge sous la banquise et givre en une nuit. Montre dans une loupe la graisse qui épaissit sous sa peau, puis fais pousser sa longue défense : il devient un narval."], ["pic", "Pic", 2, "Un pic frappe le tronc 20 fois par seconde. Affiche un compteur qui monte de 4 à 20 pendant que la caméra se rapproche, puis montre son cerveau qui ballotte, avec des étoiles autour de sa tête."], ["yeti", "Yéti", 3, "Un singe sort d’une source chaude en pleine tempête de neige. Sa fourrure mouillée gèle et devient toute blanche. Suis-le de près, puis transforme-le peu à peu en yéti."], ["autruche", "Autruche", 2, "Au ras des herbes, suis la course d’une autruche puis remonte jusqu’à sa tête."], ["chien-ours", "Chien-ours", 0], ["alligator", "Alligator", 1], ["dahu", "Dahu", 3], ["girafe", "Girafe", 0], ["crabe-rouge", "Crabe rouge", 1], ["dipneuste", "Dipneuste", 1], ["elephant", "Éléphant", 0], ["espadon", "Espadon", 1], ["hippopotame", "Hippopotame", 1], ["kraken", "Kraken", 3], ["lapine", "Lapine", 0], ["lezard-cornu", "Lézard cornu", 0], ["maleo", "Maléo", 2], ["ours", "Ours", 0], ["piranha", "Piranha", 1], ["requin-marteau", "Requin-marteau", 1], ["scarabee-blinde", "Scarabée blindé", 0]]
