@@ -205,7 +205,7 @@ em:before{inset:62% 0 6%!important;transform:none;clip-path:none;background:#ffd
 .stat b,.badge b,.gain-titre,#prix strong{font-variant-numeric:tabular-nums}
 @media(max-width:820px){#resultats,#ventes,#mouvements,#methode,#atelier,#prix,#equipe,#offre,#faq,.end{padding:30px 0}.stats{padding:30px 0}#mouvements #studio3d{height:clamp(470px,62svh,560px)}}
 .hero .actions{display:inline-flex;flex-direction:column;align-items:center;gap:0}.hero .actions small{margin-top:12px}
-@media(min-width:821px){#resultats,#ventes{align-items:start}:is(#resultats,#ventes) .over{margin-top:0;line-height:1}}
+@media(min-width:821px){#resultats{align-items:start}:is(#resultats,#ventes) .over{margin-top:0;line-height:1}}
 #stat{white-space:nowrap;font-size:clamp(25px,7.1vw,44px)}@media(min-width:821px){#stat{font-size:clamp(28px,3.35vw,46px)}}
 /* trois résultats en barres : longueur = montant, 336,03 € = 100 % */
 #prix .cb{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:9px 14px;background:none;border:0;border-radius:0;padding:0;margin:0 0 22px;color:#fffdf5}
@@ -218,6 +218,14 @@ em:before{inset:62% 0 6%!important;transform:none;clip-path:none;background:#ffd
 @media(max-width:640px){#prix .cb span{font-size:13px}#prix .cb strong{height:44px;font-size:18px}}
 @keyframes barre{from{transform:scaleX(0)}}.anim #prix .cb strong:before{transform-origin:left}.anim #prix .cb:not(.vu) strong:before{transform:scaleX(0)}.anim #prix .cb.vu strong:before{animation:barre 1.3s .2s cubic-bezier(.2,.8,.2,1) backwards}
 .team>div{display:flex;align-items:baseline;gap:9px;white-space:nowrap}.team>div :is(b,span){display:inline;margin:0}
+/* récompenses : répartition (952,05 / 1 015,89 = 93,7 %) et chiffres de la capture */
+#ventes>div{display:flex;flex-direction:column}
+.part{display:flex;gap:4px;height:22px;margin:10px 0 14px}.part i{width:93.7%;border-radius:8px 3px 3px 8px;background:#ffda35}.part i+i{flex:1;border-radius:3px 8px 8px 3px;background:#fffdf5}
+.legende{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:16px;color:#c9c9cf}.legende b{color:#ffda35;margin-right:8px;font-size:18px}.legende li+li b{color:#fffdf5}
+.faits{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.faits>div{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px;border-radius:16px;background:#ffffff12}
+.faits b{font-size:clamp(25px,2.7vw,36px);font-weight:900;line-height:1;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}.faits span{font-size:15px;line-height:1.35;color:#c9c9cf}
+#ventes .fin{margin:20px 0 0;font-size:15px}@media(min-width:821px){#ventes{align-items:stretch}#ventes .proof{align-self:start}}@media(max-width:640px){.faits>div{padding:15px 14px}.faits span{font-size:14px}.legende{font-size:14px}}
+.anim .part i{transform-origin:left}.anim .part.vu i{animation:trait 1.2s .2s cubic-bezier(.2,.8,.2,1) backwards}
 /* mouvement : seulement si le visiteur accepte les animations */
 @keyframes monte{from{opacity:0;translate:0 22px}}
 @keyframes mot{from{opacity:0;translate:0 .35em;filter:blur(8px)}}
@@ -275,8 +283,10 @@ img[data-slot]{display:block;border:none;aspect-ratio:4/5}
 <button class="proof sproof" id="gain"><img loading="lazy" src="resultats/decembre.png" alt="Récompenses de créateur du 1er au 20 décembre 2026"><small>＋ Agrandir la capture</small></button>
 <div><div class="over">Ce que mes vidéos rapportent</div><h2 class="gain-titre">1 015,89 € <em>en 20 jours.</em></h2>
 <p>Du 1ᵉʳ au 20 décembre 2026, TikTok a compté 969 600 vues admissibles sur mes vidéos. Sur cette période, les récompenses se répartissent ainsi.</p>
-<ol class="step"><li><b>63,84 €</b> de récompenses standard</li><li><b>952,05 €</b> de récompenses supplémentaires</li></ol>
-<p>Une vidéo peut faire beaucoup de vues sans rapporter autant qu’une autre.</p></div></section>
+<div class="part ap" aria-hidden="true"><i></i><i></i></div>
+<ul class="legende"><li><b>952,05 €</b>récompenses supplémentaires</li><li><b>63,84 €</b>récompenses standard</li></ul>
+<div class="faits"><div><b>1,04 €</b><span>en moyenne pour 1 000 vues admissibles</span></div><div><b>37</b><span>vidéos avec la récompense supplémentaire</span></div><div><b>× 14,91</b><span>sur le revenu par vue, grâce à cette récompense</span></div><div><b>54,39 €</b><span>pour la seule journée du 20 décembre</span></div></div>
+<p class="fin">Une vidéo peut faire beaucoup de vues sans rapporter autant qu’une autre. Ces montants sont les miens, les tiens peuvent être différents.</p></div></section>
 <section class="block" id="mouvements" aria-labelledby="titre-animaux">
 <div class="over">Animation 3D</div><h2 id="titre-animaux">Les animaux <em>en mouvement.</em></h2>
 <p>Change d’animal, choisis son mouvement, puis fais-le tourner du doigt ou à la souris. Ces sept animaux sont dans le kit.</p>
@@ -429,8 +439,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   return()=>{const moi=++tour;let k=0,avant=0
    const pas=x=>{if(moi!==tour)return;k=Math.min(1,k+(avant?Math.min(50,x-avant):0)/2200);avant=x;ecrire(k);if(k<1)requestAnimationFrame(pas)}
    requestAnimationFrame(pas)}}
- const titres=[...document.querySelectorAll('h1,section h2:not(#stat):not(.gain-titre)')],chiffres=[...document.querySelectorAll('.stat b,.badge b,.gain-titre,#prix strong i')]
- const cartes=[...document.querySelectorAll('.over,.split>*,.block>p,.step,.trio blockquote,.team>div,.cb,.teamtot,details,.lancement,#studio3d')]
+ const titres=[...document.querySelectorAll('h1,section h2:not(#stat):not(.gain-titre)')],chiffres=[...document.querySelectorAll('.stat b,.badge b,.gain-titre,#prix strong i,.faits b')]
+ const cartes=[...document.querySelectorAll('.over,.split>*,.block>p,.step,.trio blockquote,.team>div,.cb,.part,.teamtot,details,.lancement,#studio3d')]
  titres.forEach(t=>{mots(t);t.classList.add('titre')})
  cartes.forEach(c=>{c.classList.add('ap');c.style.setProperty('--i',[...c.parentNode.children].filter(x=>x.className===c.className).indexOf(c)%6)})
  document.documentElement.classList.add('anim')
