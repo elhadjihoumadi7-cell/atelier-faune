@@ -379,7 +379,7 @@ $('#payclose').onclick=closePay
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePay()})
 $('#questions').innerHTML=[
 ['Je débute. Par où commencer ?','Décompresse le dossier et ouvre FORMATION.html dans ton navigateur. La première étape t’aide à installer le kit, sans rien coder.'],
-['Puis-je travailler depuis mon téléphone ?','Un ordinateur est conseillé, Mac ou PC, car le kit est lourd : prévois 3 Go d’espace libre. Tu peux garder Safari. Google Chrome (gratuit) doit juste être installé, le kit s’en sert tout seul pour fabriquer ta vidéo. Sur téléphone, ce sera difficile. Ensuite, tu publies ta vidéo depuis ton téléphone.'],
+['Puis-je travailler depuis mon téléphone ?','Un ordinateur est conseillé, Mac ou PC, car le kit est lourd : prévois 3 Go d’espace libre. Sur téléphone, ce sera difficile. Ensuite, tu publies ta vidéo depuis ton téléphone.'],
 ['Quelle version de Claude me faut-il ?','L’application Claude pour ordinateur, avec un abonnement Pro ou Max que tu prends directement chez Claude.'],
 ['La formation est-elle en français ?','Oui, la formation et le kit sont en français. Tu parles aussi à Claude en français.'],
 ['Quels animaux sont inclus ?','Pour démarrer tout de suite, tu as le chat, le léopard des neiges, le renard, la lapine, l’ours brun, l’éléphant et la girafe. Ensuite, tu peux créer les tiens avec Claude. Les autres animaux que tu vois sur cette page viennent de mes propres vidéos.'],
@@ -393,7 +393,7 @@ $('#questions').innerHTML=[
 ['Est-ce un abonnement ?','Non. Tu paies une fois 19,99 € pour le kit et la formation.']
 ].map(([q,a])=>'<details><summary>'+q.replace(' ?',' ?')+'</summary><p>'+a+'</p></details>').join('')
 const why=[
-['Il me faut un ordinateur ?','Un ordinateur est conseillé, Mac ou PC, car le kit est lourd : prévois 3 Go d’espace libre. Tu peux garder Safari. Google Chrome (gratuit) doit juste être installé, le kit s’en sert tout seul pour fabriquer ta vidéo. Sur téléphone, ce sera difficile.'],
+['Il me faut un ordinateur ?','Un ordinateur est conseillé, Mac ou PC, car le kit est lourd : prévois 3 Go d’espace libre. Sur téléphone, ce sera difficile.'],
 ['Quel Claude me faut-il ?','Claude Pro ou Max, un abonnement que tu prends directement chez Claude. Le kit, lui, se paie une seule fois.'],
 ['Je n’y connais rien','Tu n’as rien à coder. Tu écris à Claude en français, et la formation te donne les phrases à copier.'],
 ['Comment je le reçois ?','Dès que Stripe confirme ton paiement, le téléchargement s’ouvre. Tu reçois aussi un e-mail avec un lien valable 7 jours.'],
