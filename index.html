@@ -398,7 +398,7 @@ const why=[
 $('#pwhy').innerHTML=why.map(([q],i)=>'<button type="button" aria-pressed="false" data-why="'+i+'">'+q+'</button>').join('')
 $('#pwhy').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#pwhy').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pans').textContent=why[b.dataset.why][1];$('#pans').classList.add('on')}
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
-const clips=list.slice(0,5)
+const clips=['pic','yeti','narval','panthere-des-neiges','cochon-de-l-enfer'].map(key=>list.find(([id])=>id===key))
 let current=0
 function playReel(){reel.play().catch(updatePause)}
 function updatePause(){
