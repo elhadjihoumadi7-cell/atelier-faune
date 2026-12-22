@@ -355,8 +355,16 @@ function movie(key){
  const item=list.find(row=>row[0]===key)||list[0]
  modal('<h2>'+item[1]+'</h2><video controls autoplay playsinline aria-label="'+item[1]+'" poster="images/'+item[0]+'.jpg" src="extraits/'+item[0]+'.mp4"></video><small>Exemple de demande</small><p class="court">'+item[3]+'</p><button class="suite" data-suite>Lire la suite</button><button class="buy" data-pay>Je veux la méthode · 19,99 €</button>')
 }
-const ideas=[["Renard","Fais une vidéo verticale dans la forêt, à l’aube. Le renard avance le nez au sol, s’arrête net et tend les oreilles : une souris vient de bouger. Quand je dis « saute », il bondit et la caméra passe en plan large. Commence par une phrase qui accroche et termine par une question.","images/exemple-du-kit.jpg","extraits/exemple-du-kit.mp4"],["Léopard","Fais courir le léopard des neiges de profil, avec la caméra qui le suit à la même vitesse. Rapproche-toi de sa queue, affiche « Balancier » quand je prononce ce mot, puis termine sur sa tête en gros plan.","mouvements/leopard.jpg","mouvements/leopard.mp4"],["Éléphant","Dans la savane, en pleine chaleur, l’éléphant marche de profil. Quand je dis « eau », il lève la trompe et la caméra se rapproche doucement de sa tête. Ajoute le vent et mets les mots importants en jaune.","mouvements/elephant.jpg","mouvements/elephant.mp4"]]
-function idea(n){$('#prompt').textContent=ideas[n][1];$('#prompt').className='court';$('#prompt+.suite').textContent='Lire la suite';sample.poster=ideas[n][2];sample.src=ideas[n][3];$('#ideas').innerHTML=ideas.map(([t],i)=>'<button class="'+(i===n?'on':'')+'" data-idea="'+i+'">'+t+'</button>').join('')}
+const ideas=[["Renard","Fais une vidéo verticale dans la forêt, à l’aube. Le renard avance le nez au sol, s’arrête net et tend les oreilles : une souris vient de bouger. Quand je dis « saute », il bondit et la caméra passe en plan large. Commence par une phrase qui accroche et termine par une question.","mouvements/renard.jpg","mouvements/renard.mp4"],["Léopard","Fais courir le léopard des neiges de profil, avec la caméra qui le suit à la même vitesse. Rapproche-toi de sa queue, affiche « Balancier » quand je prononce ce mot, puis termine sur sa tête en gros plan.","mouvements/leopard.jpg","mouvements/leopard.mp4"],["Éléphant","Dans la savane, en pleine chaleur, l’éléphant marche de profil. Quand je dis « eau », il lève la trompe et la caméra se rapproche doucement de sa tête. Ajoute le vent et mets les mots importants en jaune.","mouvements/elephant.jpg","mouvements/elephant.mp4"]]
+// animations 3D des exemples : en boucle quand elles sont à l'écran, un clic met en pause ; mouvement réduit : lecture à la main
+let enVue=false
+const animer=()=>enVue&&!dialog.open?sample.play().catch(()=>{}):sample.pause()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
+ sample.controls=false;sample.style.cursor='pointer';sample.onclick=()=>sample.paused?animer():sample.pause()
+ new IntersectionObserver(([e])=>{enVue=e.isIntersecting;animer()},{threshold:.2}).observe(sample)
+ dialog.addEventListener('close',animer)
+}
+function idea(n){$('#prompt').textContent=ideas[n][1];$('#prompt').className='court';$('#prompt+.suite').textContent='Lire la suite';sample.poster=ideas[n][2];sample.src=ideas[n][3];animer();$('#ideas').innerHTML=ideas.map(([t],i)=>'<button class="'+(i===n?'on':'')+'" data-idea="'+i+'">'+t+'</button>').join('')}
 idea(0);
 const qty=$('#quantite')
 qty.oninput=()=>{$('#nombre').textContent=qty.value+(qty.value==='1'?' vidéo':' vidéos');$('#cout').textContent=(19.99/qty.value).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}
