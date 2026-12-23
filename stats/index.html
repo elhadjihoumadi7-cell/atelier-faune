@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Mes statistiques • Motion IA</title>
+<style>
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900}
+*{box-sizing:border-box}body{margin:0;background:#fffdf5;color:#131316;font:500 16px/1.45 Figtree,system-ui,sans-serif}main{max-width:920px;margin:auto;padding:28px 18px 60px}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.04em;line-height:1;margin:0 0 18px}h2{font-size:20px;letter-spacing:-.02em;margin:34px 0 12px}
+.rang{display:flex;flex-wrap:wrap;gap:8px}button{font:700 14px Figtree,system-ui;padding:9px 14px;border:2px solid #131316;border-radius:10px;background:#fff;color:#131316;cursor:pointer}button[aria-pressed=true]{background:#ffda32}button:focus-visible{outline:3px solid #131316;outline-offset:2px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}.tuiles div{background:#fff;border:1px solid #dedbd2;border-radius:16px;padding:16px}.tuiles div:last-child{background:#131316;color:#fffdf5;border-color:#131316}.tuiles b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em}.tuiles span{font-size:14px;color:#5c5a55}.tuiles div:last-child span{color:#c9c9cf}
+.carte{background:#fff;border:1px solid #dedbd2;border-radius:16px;padding:16px;overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 8px;border-top:1px solid #ece9e0;white-space:nowrap}th{font-size:13px;color:#5c5a55;border-top:0}th:first-child,td:first-child{text-align:left}
+#jours{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid #b9b6ad}#jours i{flex:1;max-width:44px;height:100%;display:flex;align-items:flex-end;position:relative}#jours i:before{content:"";width:100%;height:var(--h);background:#131316;border-radius:4px 4px 0 0}#jours i:is(:hover,:focus-visible):before{background:#8a6d00}#jours i{outline:0}
+.bornes{display:flex;justify-content:space-between;font-size:13px;color:#5c5a55;margin-top:6px}#bulle{min-height:24px;font-weight:700;margin-bottom:10px}
+@media(max-width:560px){.tuiles{grid-template-columns:1fr 1fr}.tuiles div:last-child{grid-column:1/-1}.pages :is(th,td):nth-child(4){display:none}th,td{padding:9px 5px}td{font-size:15px}}p.note{color:#5c5a55;font-size:14px}
+</style></head><body><main><h1>Mes statistiques</h1><div class="rang" id="periodes" role="group" aria-label="Période"></div><div id="vue" aria-live="polite"><p>Chargement…</p></div></main>
+<script>
+const $=q=>document.querySelector(q),vue=$('#vue'),nb=n=>n.toLocaleString('fr-FR'),euros=c=>(c/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})
+const jourDe=d=>d.toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'}),joli=j=>new Date(j+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'})
+const PAGES={accueil:'Accueil',animaux:'Kit animaux',batiments:'Kit bâtiments'},SOURCES={direct:'Lien direct ou inconnu',tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',facebook:'Facebook',snapchat:'Snapchat',google:'Google',autre:'Autre site'}
+const PERIODES=[["Aujourd’hui",1],['7 jours',7],['30 jours',30],['Tout',0]];let lignes=[],choix=1,cle=decodeURIComponent(location.hash.slice(1))
+try{if(cle)localStorage.statsCle=cle;else cle=localStorage.statsCle||''}catch{}
+function montrer(){
+ $('#periodes').innerHTML=PERIODES.map(([t],i)=>`<button type="button" data-i="${i}" aria-pressed="${i===choix}">${t}</button>`).join('')
+ const n=PERIODES[choix][1],auj=jourDe(new Date()),recule=k=>{const d=new Date(auj+'T12:00');d.setDate(d.getDate()-k);return jourDe(d)},debut=n?recule(n-1):lignes[0]?.jour||auj
+ const L=lignes.filter(l=>l.jour>=debut),somme=(quoi,f=()=>1)=>L.reduce((s,l)=>s+(l.quoi===quoi&&f(l)?l.n:0),0),arrive=l=>l.source!=='interne'
+ const jours=[];for(let k=0;k<400;k++){const j=recule(k);if(j<debut)break;jours.unshift([j,L.reduce((s,l)=>s+(l.jour===j&&l.quoi==='vue'&&arrive(l)?l.n:0),0)])}
+ const max=Math.max(1,...jours.map(j=>j[1])),sources=Object.keys(SOURCES).map(k=>[SOURCES[k],somme('vue',l=>l.source===k)]).filter(s=>s[1]).sort((a,b)=>b[1]-a[1])
+ vue.innerHTML=`<div class="tuiles"><div><b>${nb(somme('vue',arrive))}</b><span>visites</span></div><div><b>${nb(somme('clic'))}</b><span>clics sur acheter</span></div><div><b>${nb(somme('paiement'))}</b><span>paiements ouverts</span></div><div><b>${nb(somme('vente'))}</b><span>ventes</span></div><div><b>${euros(somme('centimes'))}</b><span>encaissés</span></div></div>
+ <h2>Par page</h2><div class="carte pages"><table><thead><tr><th>Page</th><th>Vues</th><th>Clics</th><th>Paiements ouverts</th><th>Ventes</th><th>Encaissé</th></tr></thead><tbody>${Object.entries(PAGES).map(([p,t])=>{const s=q=>somme(q,l=>l.page===p),a=p==='accueil';return `<tr><td>${t}</td><td>${nb(s('vue'))}</td>${a?'<td>–</td><td>–</td><td>–</td><td>–</td>':`<td>${nb(s('clic'))}</td><td>${nb(s('paiement'))}</td><td>${nb(s('vente'))}</td><td>${euros(s('centimes'))}</td>`}</tr>`}).join('')}</tbody></table></div>
+ <h2>Visites par jour</h2><div class="carte"><div id="bulle"></div><div id="jours">${jours.map(([j,v])=>`<i tabindex="0" role="img" style="--h:${v/max*100}%" data-t="${joli(j)} : ${nb(v)} visite${v>1?'s':''}" aria-label="${joli(j)} : ${nb(v)}"></i>`).join('')}</div><div class="bornes"><span>${joli(jours[0][0])}</span>${jours.length>1?`<span>${joli(jours.at(-1)[0])}</span>`:''}</div></div>
+ <h2>D’où viennent les gens</h2><div class="carte"><table><thead><tr><th>Origine</th><th>Visites</th></tr></thead><tbody>${sources.map(([t,v])=>`<tr><td>${t}</td><td>${nb(v)}</td></tr>`).join('')||'<tr><td>Aucune visite sur cette période</td><td>0</td></tr>'}</tbody></table></div>
+ <p class="note">Tes propres visites depuis cet appareil ne sont pas comptées.</p>`
+ const dit=e=>{const t=e.target.dataset?.t;if(t)$('#bulle').textContent=t};$('#jours').onpointerover=$('#jours').onfocusin=$('#jours').onclick=dit;$('#bulle').textContent=$('#jours').lastElementChild.dataset.t
+}
+$('#periodes').onclick=e=>{if(e.target.dataset.i){choix=+e.target.dataset.i;montrer()}}
+async function charger(){
+ try{const r=await fetch('https://methode-animation-livraison.lilianederochefort.workers.dev/stats',{method:'POST',body:cle});if(r.status===403){try{delete localStorage.statsCle}catch{};vue.innerHTML='<p>Page privée. Ouvre-la avec ton lien complet.</p>';return}if(!r.ok)throw 0;lignes=await r.json();montrer()}
+ catch{if(!lignes.length)vue.innerHTML='<p>Les chiffres ne répondent pas. Recharge la page dans un instant.</p>'}
+}
+charger();setInterval(()=>document.hidden||charger(),60000)
+</script></body></html>
