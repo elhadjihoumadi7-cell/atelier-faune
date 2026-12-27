@@ -1,0 +1,132 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Studio • Motion IA</title>
+<style>
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--fond:#fffdf5;--encre:#131316;--gris:#5c5a55;--trait:#dedbd2;--jaune:#ffda32}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fond);color:var(--encre);font:500 16px/1.4 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+header,main{max-width:1120px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}main{padding-bottom:70px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.04em}.logo svg{width:36px}
+button,input,select,textarea{font:inherit;color:inherit}button{font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border:2px solid var(--encre);border-radius:10px;background:#fff;cursor:pointer;white-space:nowrap}
+button:hover{background:#fff6c9}:focus-visible{outline:3px solid var(--encre);outline-offset:2px}[aria-pressed=true],[aria-current],.j{background:var(--jaune)!important}
+nav{display:flex;gap:8px}h1,h2{letter-spacing:-.04em;line-height:1.05;margin:0}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:24px;margin:44px 0 14px}p{margin:0}small,.g{color:var(--gris);font-size:14px}
+.noir{background:var(--encre);color:var(--fond);border-radius:28px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,4vw,56px);align-items:end;margin-top:8px}.noir .g{color:#c9c9cf}
+.somme{font-size:clamp(68px,10vw,112px);font-weight:800;letter-spacing:-.06em;line-height:.95;margin:6px 0 22px;white-space:nowrap}
+.jauge{height:14px;border-radius:7px;background:#38383d;overflow:hidden;margin-bottom:14px}.jauge i{display:block;height:100%;background:var(--jaune)}
+.lu{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:16px;min-height:34px}.lu b{font-size:28px;letter-spacing:-.04em}.pt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.jours{display:flex;gap:3px;height:200px;position:relative;border-bottom:1px solid #5c5a55}.jours button{flex:1;height:100%;min-height:0;padding:0;border:0;border-radius:4px 4px 0 0;background:none!important;display:flex;flex-direction:column;justify-content:end;gap:2px;opacity:.55}.jours button:hover{opacity:.85}.jours [aria-pressed=true]{opacity:1}.jours i{display:block}.jours i:first-child{border-radius:4px 4px 0 0}
+.but{position:absolute;inset:auto 0;border-top:2px dashed #c9c9cf;pointer-events:none}.entre{display:flex;justify-content:space-between;gap:10px}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:18px;padding:6px 18px}.li{display:grid;align-items:center;gap:4px 18px;padding:13px 0;border-top:1px solid #ece9e0;width:100%}.li:first-child{border-top:0}
+.cpt{grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr)) 20px;text-align:right}.cpt>:first-child{text-align:left}.cpt b{font-size:18px}button.li{border-width:1px 0 0;border-color:#ece9e0;border-radius:0;font-weight:500;white-space:normal;background:none}.cpt small{display:block}.up{color:#0b6b35}
+.barre{height:12px;margin:8px 0 6px}.barre i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:3px}
+.vi{grid-template-columns:minmax(0,1fr) auto}.vi .t{all:unset;cursor:pointer;font-weight:700;overflow-wrap:anywhere;display:block}.vi .t:hover{text-decoration:underline}.vi .t:focus-visible{outline:3px solid var(--encre)}.nb{text-align:right;font-size:20px;font-weight:800;letter-spacing:-.03em}.nb small{font-weight:500;letter-spacing:0;display:block}
+.rang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.filtres{margin:22px 0 14px}.filtres select,.filtres input{width:auto;flex:1 1 180px}
+input,select,textarea{width:100%;font-size:16px;background:#fff;border:2px solid var(--trait);border-radius:10px;min-height:44px;padding:8px 12px}input:focus,select:focus,textarea:focus{border-color:var(--encre);outline:0}
+.sem{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(7,minmax(0,1fr));background:#fff;border:1px solid var(--trait);border-radius:18px;overflow:hidden;margin-top:22px}.sem>*{border:0;border-radius:0;padding:12px 6px;text-align:center;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:1px solid #ece9e0;font-size:14px}.sem>:nth-child(-n+8){border-top:0}.sem>:nth-child(8n+1){display:block;text-align:left;align-content:center;padding-left:18px;font-weight:700}.sem .on{background:#fff3b0}
+.trois{display:flex;gap:4px}.trois i{width:11px;height:11px;border-radius:50%;border:2px solid #c9c6bc}.trois .p{background:var(--encre);border-color:var(--encre)}.trois .d{background:var(--jaune);border-color:var(--encre)}
+.q{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid #ece9e0}.q:first-child{border-top:0}.q .li{padding:6px 0 10px;border:0}
+dialog{width:min(600px,calc(100vw - 20px));max-height:92dvh;overflow:auto;background:var(--fond);color:inherit;border:0;border-radius:22px;padding:22px}dialog::backdrop{background:#131316b3}form{display:grid;gap:14px}label{font-weight:700;font-size:14px;display:grid;gap:5px}.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#dit{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;background:var(--encre);color:#fff;border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;font-weight:700;max-width:94vw;min-height:52px}#dit[hidden],[hidden],.court{display:none!important}#dit button{color:var(--encre);background:var(--jaune);border:0}
+@media(max-width:820px){.noir{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){header nav{width:100%}header nav button{flex:1;padding-inline:4px}.somme{font-size:76px}.noir{border-radius:22px}.cpt{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}.cpt>:nth-child(3),.cpt>:nth-child(5){display:none}.carte{padding-inline:14px}.vi.act{grid-template-columns:minmax(0,1fr)}.sem{grid-template-columns:minmax(0,2.3fr) repeat(7,minmax(0,1fr))}.sem>*{padding:10px 1px;font-size:12.5px}.sem>:nth-child(8n+1){padding-left:10px}.sem .trois{flex-direction:column;gap:3px}.sem .long{display:none}.sem .court{display:inline!important}.trois i{width:9px;height:9px}.q{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="logo"><svg viewBox="0 0 36 32" aria-hidden="true"><rect x="1" y="1" width="34" height="30" rx="9" fill="#ffda32" stroke="#131316" stroke-width="2"/><path d="M14 10v12l10-6z" fill="#131316"/></svg>Studio</div><nav id="nav" aria-label="Écrans"></nav></header>
+<main id="app"><p class="g" style="padding:30px 0">Chargement…</p></main>
+<div id="dit" role="status" hidden><span></span><button>Annuler</button></div>
+<dialog id="fiche" aria-labelledby="ft"><form>
+<h2 id="ft" style="margin:0">Vidéo</h2>
+<label>Titre<input name="titre" required maxlength="140"></label>
+<div class="deux"><label>Compte<select name="compte"></select></label><label>Où elle en est<select name="etat"></select></label><label>Jour<input name="jour" type="date"></label></div>
+<label>Description TikTok<textarea name="desc" rows="8"></textarea></label>
+<div class="rang"><button class="j">Enregistrer</button><button type="button" id="copie">Copier la description</button><button type="button" id="ferme">Fermer</button><button type="button" id="suppr" style="margin-left:auto;color:#b3261e;border-color:#b3261e">Supprimer</button></div>
+<a id="lien" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Voir sur TikTok</a>
+</form></dialog>
+<dialog id="choix" aria-label="Choisir une vidéo"></dialog>
+<script>{
+const API='https://motionia-studio.lilianederochefort.workers.dev/'
+const $=q=>document.querySelector(q),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`)
+const C={c1:['Construction 1','@eldaconstruction'],c2:['Construction 2','@prkoic'],c3:['Construction 3','@aakansha.kumari03'],a1:['Animaux 1','@eldaanm0'],a2:['Animaux 2','@leaastuce3']},CK=Object.keys(C)
+const S={idee:'Idée',texte:'Texte',images:'Images',prete:'Prête',publiee:'Publiée'},ONG={publiee:'Publiées',prete:'Prêtes',cours:'En cours',idee:'Idées'},ECRANS={gains:'Gains',videos:'Vidéos',planning:'Planning'}
+const nb=v=>v==null?'–':Number(v).toLocaleString('fr-FR'),eu=(v,d=0)=>Number(v||0).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+'\u00a0€',eur=v=>eu(v,v&&v<10?2:0)
+const iso=(d=new Date)=>d.toLocaleDateString('sv-SE'),dt=s=>new Date(s+'T12:00'),plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},fr=(s,o={day:'numeric',month:'short'})=>dt(s).toLocaleDateString('fr-FR',o),maj1=s=>s[0].toUpperCase()+s.slice(1)
+const pl=(n,m)=>`${nb(n)} ${m}${n>1?'s':''}`
+let cle=decodeURIComponent(location.hash.slice(1)),D=null,enCours=0,version=0,ecran='gains',ong='publiee',cpt='',tri='date',q='',tout=false,sel=null,jour=iso(),cur=null,avant=null,minuteur
+try{if(cle)localStorage.studioCle=cle;else cle=localStorage.studioCle||''}catch{}
+
+/* données */
+const appel=corps=>fetch(API,{method:corps?'POST':'GET',headers:{authorization:'Bearer '+cle},body:corps&&JSON.stringify(corps)})
+const col=c=>Object.entries(D).filter(([p])=>p.startsWith(c+'/')).map(([p,d])=>({id:p.slice(c.length+1),...d})),vids=()=>col('videos').filter(v=>v.titre&&!v.ignore)
+const dire=(t,annule)=>{$('#dit span').textContent=t;$('#dit button').hidden=!annule;$('#dit').hidden=false;clearTimeout(minuteur);minuteur=setTimeout(()=>$('#dit').hidden=true,6000)}
+let file=Promise.resolve()
+const pose=ops=>{for(const{path,data}of ops)if(data)D[path]={...D[path],...data};else delete D[path];version++;dessine()}
+const ecrire=(ops,msg)=>{
+ const retour=ops.map(({path,data})=>({path,data:!D[path]?null:data?Object.fromEntries(Object.keys(data).map(k=>[k,D[path][k]??null])):{...D[path]}}))
+ pose(ops);avant=msg?retour:null;if(msg)dire(msg,true);enCours++
+ file=file.then(async()=>{const r=await appel(ops);if(!r.ok)throw 0}).catch(()=>{pose(retour);avant=null;dire('Pas enregistré. Vérifie ta connexion et réessaie.')}).finally(()=>enCours--)
+}
+const change=(id,data,msg)=>ecrire([{path:'videos/'+id,data}],msg)
+$('#dit button').onclick=()=>{const a=avant;avant=null;$('#dit').hidden=true;if(a)ecrire(a)}
+async function charger(){
+ if(enCours)return;const v=version
+ try{const r=await appel();if(r.status===403){try{delete localStorage.studioCle}catch{};D=null;$('#nav').innerHTML='';return $('#app').innerHTML='<h1 style="padding-top:30px">Page privée.</h1><p style="margin-top:12px">Ouvre-la avec ton lien complet.</p>'}
+ if(!r.ok)throw 0;const d=await r.json();if(v===version&&!enCours){const change=JSON.stringify(d)!==JSON.stringify(D);D=d;if(change)dessine()}}
+ catch{if(!D)$('#app').innerHTML='<p style="padding:30px 0">Tes chiffres ne répondent pas. Recharge la page dans un instant.</p>'}
+}
+
+/* écrans */
+const ligne=(v,fin='',act='')=>`<div class="li vi ${act}"><div><button class="t" data-fiche="${E(v.id)}">${E(v.titre)}</button><small>${ecran==='planning'?E((v.heure||'').includes(':')?v.heure:''):E(C[v.compte]?.[0]||'Compte à choisir')+(v.jour?' · '+E(fr(v.jour)):'')}${v.etat==='texte'||v.etat==='images'?' · '+S[v.etat]:''}${v.etat==='prete'&&v.doute?' · peut-être déjà publiée':''}</small></div>${fin}</div>`
+const vues=v=>`<div class="nb">${nb(v.vues)}<small>${v.vues==null?'vues':v.vues_avant!=null&&v.vues>v.vues_avant?`<span class="up">+${nb(v.vues-v.vues_avant)}</span> vues`:'vues'}</small></div>`
+const actes=v=>`<div class="rang">${v.desc?`<button data-copie="${E(v.id)}">Copier</button>`:''}<button data-publie="${E(v.id)}">Publiée</button></div>`
+const R={
+gains(){
+ const g=col('gains').sort((a,b)=>a.id<b.id?-1:1).at(-1);if(!g)return'<h1>Pas encore de gains.</h1>'
+ const T=CK.reduce((s,c)=>s+(+g.comptes?.[c]||0),0),[y,m]=g.id.split('-'),nj=new Date(y,m,0).getDate(),fait=+g.maj.slice(8),reste=Math.max(0,g.objectif-T),js=g.jours||[]
+ const fam=(o,f)=>CK.filter(c=>c[0]===f).reduce((s,c)=>s+(+o?.[c]||0),0),tj=o=>fam(o,'c')+fam(o,'a'),but=g.objectif/nj,mx=Math.max(but,1,...js.map(tj)),i=Math.min(sel??js.length-1,js.length-1),o=js[i],K=Object.fromEntries(col('comptes').map(c=>[c.id,c])),V=g.videos||[]
+ return`<section class="noir"><div><h1 style="font-size:22px">${maj1(E(fr(g.id+'-01',{month:'long',year:'numeric'})))}</h1><div class="somme">${eu(T)}</div><div class="jauge" role="img" aria-label="${Math.round(T/g.objectif*100)} % de l'objectif"><i style="width:${Math.min(100,T/g.objectif*100)}%"></i></div><p>${reste?`Il reste ${eu(reste)} pour arriver à ${eu(g.objectif)}${nj>fait?`, soit ${eu(reste/(nj-fait))} par jour`:''}.`:`Objectif de ${eu(g.objectif)} atteint.`}</p></div>
+ <div>${o?`<div class="lu" aria-live="polite"><b>${eu(tj(o))}</b><span>${i+1} ${E(fr(g.id+'-01',{month:'long'}))}${o.e?', estimé':''}</span><span class="g"><i class="pt" style="background:#fff"></i>Construction ${eu(fam(o,'c'))}</span><span class="g"><i class="pt" style="background:var(--jaune)"></i>Animaux ${eu(fam(o,'a'))}</span></div>
+ <div class="jours">${js.map((x,n)=>`<button data-sel="${n}" aria-pressed="${n===i}" aria-label="${n+1} : ${eu(tj(x))}"><i style="height:${fam(x,'a')/mx*100}%;background:var(--jaune)"></i><i style="height:${fam(x,'c')/mx*100}%;background:#fff"></i></button>`).join('')}<div class="but" style="bottom:${but/mx*100}%"></div></div><p class="g entre" style="margin-top:8px"><span>1er</span><span>Pointillés : ${eu(but)} par jour pour l'objectif</span><span>${js.length}</span></p>`:''}</div></section>
+ <h2>Tes 5 comptes</h2><div class="carte">${CK.map(c=>{const k=K[c]||{},p=k.abonnes-k.abonnes_avant,d=js.at(-1)?.[c];return`<button class="li cpt" data-compte="${c}"><span><b>${C[c][0]}</b><small>${C[c][1]}</small></span><span><b>${nb(k.abonnes)}</b><small>${p>0?`<span class="up">+${nb(p)}</span> `:''}abonnés</small></span><span><b>${d?'+'+eur(d):'–'}</b><small>le ${E(fr(g.maj))}</small></span><span><b>${eur(+g.comptes?.[c]||0)}</b><small>ce mois-ci</small></span><span aria-hidden="true">›</span></button>`}).join('')}</div>
+ ${V.length?`<h2>Ce qui rapporte le plus</h2><div class="carte">${V.slice(0,tout?999:10).map((v,n)=>`<div class="li vi"><div><b>${n+1}. ${E(v.t)}</b><div class="barre"><i style="width:${v.g/V[0].g*100}%;background:var(--${v.k==='c'?'encre':'jaune'})"></i></div><small>${v.k==='c'?'Construction':'Animaux'} · ${E(fr(v.j))} · ${eu(v.r,2)} pour 1 000 vues</small></div><div class="nb">${eu(v.g)}</div></div>`).join('')}</div><button data-tout style="margin-top:18px">${tout?'Voir moins':`Voir les ${V.length} vidéos payées`}</button>`:''}`},
+videos(){
+ const de=(v,o)=>o==='cours'?v.etat==='texte'||v.etat==='images':v.etat===o,B=vids().filter(v=>(!cpt||v.compte===cpt)&&v.titre.toLowerCase().includes(q.toLowerCase())),L=B.filter(v=>de(v,ong)).sort((a,b)=>(tri==='vues'&&ong==='publiee'?(b.vues||0)-(a.vues||0):0)||((b.jour||'')+(b.heure||'')).localeCompare((a.jour||'')+(a.heure||''))||a.titre.localeCompare(b.titre))
+ return`<div class="entre" style="align-items:center;padding-top:14px"><h1>Vidéos</h1><button class="j" data-neuve="${ong==='cours'?'texte':ong}">Ajouter</button></div>
+ <div class="rang filtres">${Object.entries(ONG).map(([o,n])=>`<button data-ong="${o}" aria-pressed="${o===ong}">${n} ${B.filter(v=>de(v,o)).length}</button>`).join('')}</div>
+ <div class="rang filtres" style="margin-top:0"><select id="cpt" aria-label="Compte"><option value="">Tous les comptes</option>${CK.map(c=>`<option value="${c}" ${c===cpt?'selected':''}>${C[c][0]}</option>`).join('')}</select>${ong==='publiee'?`<select id="tri" aria-label="Trier"><option value="date">Les plus récentes</option><option value="vues" ${tri==='vues'?'selected':''}>Les plus vues</option></select>`:''}<input id="q" type="search" placeholder="Chercher un titre" aria-label="Chercher un titre" value="${E(q)}"></div>
+ ${L.length?`<div class="carte">${L.map(v=>ong==='publiee'?ligne(v,vues(v)):ong==='prete'?ligne(v,actes(v),'act'):ligne(v)).join('')}</div>`:'<p class="g">Aucune vidéo ici.</p>'}`},
+planning(){
+ const lun=plus(jour,-((dt(jour).getDay()+6)%7)),J=[0,1,2,3,4,5,6].map(i=>plus(lun,i)),V=vids(),du=(c,j)=>V.filter(v=>v.compte===c&&v.jour===j).sort((a,b)=>(a.heure||'99').localeCompare(b.heure||'99')),auj=iso()
+ return`<div class="entre" style="align-items:center;padding-top:14px;flex-wrap:wrap"><h1>${maj1(E(fr(jour,{weekday:'long',day:'numeric',month:'long'})))}</h1><div class="rang"><button data-saut="-7" aria-label="Semaine précédente">‹</button>${jour!==auj?'<button data-jour="'+auj+'">Aujourd’hui</button>':''}<button data-saut="7" aria-label="Semaine suivante">›</button></div></div>
+ <div class="sem"><span></span>${J.map(j=>`<button data-jour="${j}" class="${j===jour?'on':''}" ${j===jour?'aria-current="date"':''} aria-label="${E(fr(j,{weekday:'long',day:'numeric',month:'long'}))}">${E(fr(j,{weekday:'short'}).replace('.',''))}<b>${+j.slice(8)}</b></button>`).join('')}
+ ${CK.map(c=>`<span>${C[c][0].replace('Construction','Constr<span class="long">uction</span><span class="court">.</span>')}</span>`+J.map(j=>{const l=du(c,j),p=l.filter(v=>v.etat==='publiee').length;return`<span class="${j===jour?'on':''}" role="img" aria-label="${p} sur 3 publiées"><span class="trois">${[0,1,2].map(i=>`<i class="${i<p?'p':i<l.length?'d':''}"></i>`).join('')}</span></span>`}).join('')).join('')}</div>
+ <p class="g rang" style="margin-top:12px;gap:18px"><span class="rang trois" style="gap:7px"><i class="p"></i>publiée</span><span class="rang trois" style="gap:7px"><i class="d"></i>prévue</span><span class="rang trois" style="gap:7px"><i></i>libre</span></p>
+ <div class="carte" style="margin-top:22px">${CK.map(c=>{const l=du(c,jour);return`<section class="q"><div><b>${C[c][0]}</b><small style="display:block">${pl(l.filter(v=>v.etat==='publiee').length,'publiée')} sur 3</small></div><div>${l.map(v=>v.etat==='publiee'?ligne(v,vues(v)):ligne(v,actes(v),'act')).join('')}${l.length<3&&jour>=auj?`<button data-placer="${c}">Placer une vidéo</button>`:l.length?'':'<span class="g">Rien ce jour-là</span>'}</div></section>`}).join('')}</div>`}}
+function dessine(){
+ if(!D)return;const a=document.activeElement,f=a?.id==='q'?a.selectionStart:null
+ $('#nav').innerHTML=Object.entries(ECRANS).map(([e,n])=>`<button data-e="${e}" ${e===ecran?'aria-current="page"':''}>${n}</button>`).join('')
+ $('#app').innerHTML=R[ecran]();if(f!=null){$('#q').focus();$('#q').setSelectionRange(f,f)}
+}
+
+/* fiche */
+const F=$('#fiche form'),CH=['titre','compte','etat','jour','desc']
+F.compte.innerHTML='<option value="">À choisir</option>'+CK.map(c=>`<option value="${c}">${C[c][0]}</option>`).join('');F.etat.innerHTML=Object.entries(S).map(([e,n])=>`<option value="${e}">${n}</option>`).join('')
+const fiche=(id,d)=>{cur=id;$('#ft').textContent=id?'La vidéo':'Nouvelle vidéo';for(const c of CH)F[c].value=d[c]||'';$('#suppr').hidden=!id;const l=/^\d+$/.test(d.tt||'')&&C[d.compte];$('#lien').hidden=!l;if(l)$('#lien').href=`https://www.tiktok.com/${l[1]}/video/${d.tt}`;$('#fiche').showModal()}
+const copier=async t=>{if(!t)return dire("Cette vidéo n'a pas encore de description.");try{await navigator.clipboard.writeText(t);dire('Description copiée')}catch{dire('Copie refusée : ouvre la vidéo et sélectionne le texte.')}}
+F.onsubmit=e=>{e.preventDefault();const o=cur?D['videos/'+cur]||{}:{},d={};for(const c of CH){const v=F[c].value.trim();if(v!==(o[c]||''))d[c]=v}
+ $('#fiche').close();if(d.etat==='publiee'&&!F.jour.value)d.jour=iso();if(Object.keys(d).length)change(cur||'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d,'Enregistré')}
+$('#ferme').onclick=()=>$('#fiche').close();$('#copie').onclick=()=>copier(F.desc.value)
+/* une vidéo déjà sur TikTok est masquée, sinon le relevé du matin la recréerait */
+$('#suppr').onclick=()=>{$('#fiche').close();change(cur,D['videos/'+cur].tt?{ignore:true}:null,'Vidéo supprimée')}
+
+/* placer une vidéo prête sur le jour affiché */
+const placer=c=>{const L=vids().filter(v=>v.etat==='prete'&&!v.jour&&(v.compte===c||!v.compte)).sort((a,b)=>!!a.doute-!!b.doute||a.titre.localeCompare(b.titre))
+ $('#choix').innerHTML=`<h2 style="margin:0 0 4px">${C[c][0]}</h2><p class="g">${E(fr(jour,{weekday:'long',day:'numeric',month:'long'}))}</p><div class="carte" style="margin:14px 0">${L.map(v=>ligne({...v,compte:c},`<button data-prend="${E(v.id)}">Placer</button>`)).join('')||'<p style="padding:10px 0">Aucune vidéo prête pour ce compte.</p>'}</div><button data-non>Fermer</button>`;$('#choix').dataset.c=c;$('#choix').showModal()}
+$('#choix').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#choix').close();if(b.dataset.prend)change(b.dataset.prend,{compte:$('#choix').dataset.c,jour},'Vidéo placée');else if(b.dataset.fiche)fiche(b.dataset.fiche,D['videos/'+b.dataset.fiche])}
+
+document.addEventListener('click',e=>{const o=e.target.closest('header button,main button')?.dataset;if(!o)return;const v=i=>D['videos/'+i]
+ if(o.e){ecran=o.e;dessine();scrollTo(0,0)}else if(o.sel){sel=+o.sel;dessine()}else if('tout'in o){tout=!tout;dessine()}
+ else if(o.compte){cpt=o.compte;ong='publiee';ecran='videos';dessine();scrollTo(0,0)}else if(o.ong){ong=o.ong;dessine()}
+ else if(o.jour){jour=o.jour;dessine()}else if(o.saut){jour=plus(jour,+o.saut);dessine()}else if(o.placer)placer(o.placer)
+ else if(o.fiche)fiche(o.fiche,v(o.fiche));else if(o.neuve)fiche(null,{etat:o.neuve,compte:cpt});else if(o.copie)copier(v(o.copie).desc)
+ else if(o.publie)change(o.publie,{etat:'publiee',doute:false,jour:v(o.publie).jour||iso()},'Notée publiée')})
+$('#app').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;dessine()}if(e.target.id==='tri'){tri=e.target.value;dessine()}if(e.target.id==='cpt'){cpt=e.target.value;dessine()}})
+charger();setInterval(()=>document.hidden||charger(),60000);document.addEventListener('visibilitychange',()=>document.hidden||charger())
+}</script></body></html>
