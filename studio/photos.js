@@ -61,7 +61,7 @@ const Photos = (() => {
   // compte probable d'un écran sans nom : celui dont le total déjà connu, plus le gain du jour, tombe le plus près
   const deviner = (r, g, CK) => {
     const m = r.date.slice(0, 7) === g?.id
-    return CK.filter(c => r.devise === '$' ? c === 'c3' : c !== 'c3').map(c => { const A = m ? r.estimees ? g.comptes?.[c] || 0 : g.admissibles?.[c]?.g ?? g.comptes?.[c] ?? 0 : 0, av = r.estimees ? r.total : r.createurs, der = m ? g.vus?.[c] || g.maj : '', base = der === r.date ? av : av - (r.jour || 0); return {c, e: Math.abs(base - A) / Math.max(A, base, 1)} }).sort((a, b) => a.e - b.e)[0]?.c
+    return CK.filter(c => r.devise !== '$' || c === 'c3').map(c => { const A = m ? r.estimees ? g.comptes?.[c] || 0 : g.admissibles?.[c]?.g ?? g.comptes?.[c] ?? 0 : 0, av = r.estimees ? r.total : r.createurs, der = m ? g.vus?.[c] || g.maj : '', base = der === r.date ? av : av - (r.jour || 0); return {c, e: Math.abs(base - A) / Math.max(A, base, 1)} }).sort((a, b) => a.e - b.e)[0]?.c
   }
 
   // ajoute un écran « résumé » au mois ; les jours sautés se partagent l'écart et sont marqués estimés
@@ -77,7 +77,7 @@ const Photos = (() => {
     comptes[c] = T
     if (r.vues != null && r.rpm != null) adm[c] = {g: x(r.createurs), r: r2(r.rpm * taux), v: r.vues, au: r.date, s: x(r.sup)}
     else adm[c] = {...adm[c], g: x(r.createurs), s: x(r.sup)}
-    return {comptes, jours, admissibles: adm, vus: {...g.vus, [c]: r.date}, maj: [g.maj || '', r.date].sort().at(-1)}
+    return {comptes, jours, admissibles: adm, vus: {...Object.fromEntries(Object.keys(comptes).map(k => [k, g.maj || r.date])), ...g.vus, [c]: r.date}, maj: [g.maj || '', r.date].sort().at(-1)}
   }
 
   let lecteur
