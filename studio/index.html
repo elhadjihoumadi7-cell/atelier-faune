@@ -167,7 +167,7 @@ dialog{width:min(980px,calc(100vw - 20px));max-height:94dvh;overflow:auto;backgr
 const API='https://motionia-studio.lilianederochefort.workers.dev/'
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`)
 const calme=matchMedia('(prefers-reduced-motion:reduce)'),borne=(v,a,b)=>Math.min(b,Math.max(a,v))
-const C={c1:['@eldaconstruction','Construction'],c2:['@prkoic','Construction'],c3:['@aakansha.kumari03','Construction'],a1:['@eldaanm0','Animaux'],a2:['@leaastuce3','Animaux']},CK=Object.keys(C)
+const C={c1:['@eldaconstruction','Bâtiments et monuments français'],c2:['@prkoic','Transformations d’animaux'],c3:['@aakansha.kumari03','Construction'],a1:['@eldaanm0','Animaux'],a2:['@leaastuce3','Animaux']},CK=Object.keys(C)
 const S={idee:'Idée',texte:'Texte',images:'Images',prete:'Prête',publiee:'Publiée'},ECRANS={gains:'Gains',suite:'La suite',comptes:'Comptes',concurrents:'Concurrents',ville:'Ville',videos:'Vidéos',planning:'Planning'},ONG={publiee:'Publiées',prete:'Prêtes',cours:'En cours',idee:'Idées'}
 const nb=v=>v==null?'–':Number(v).toLocaleString('fr-FR'),co=v=>v==null?'–':v<1e4?nb(v):Number(v).toLocaleString('fr-FR',{notation:'compact',maximumFractionDigits:v<1e6?0:1}),eu=(v,d=0)=>Number(v||0).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+'\u00a0€',eur=v=>eu(v,v&&v<10?2:0)
 const iso=(d=new Date)=>d.toLocaleDateString('sv-SE'),dt=s=>new Date(s+'T12:00'),plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},fr=(s,o={day:'numeric',month:'short'})=>dt(s).toLocaleDateString('fr-FR',o),maj1=s=>s[0].toUpperCase()+s.slice(1),long={day:'numeric',month:'long'}
